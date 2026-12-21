@@ -60,4 +60,56 @@
       </div>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <div id="timer-display" class="hidden items-center gap-1.5 px-3 py-1
+        <div id="timer-display" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-sm font-mono font-semibold text-slate-800">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span id="timer-text">30:00</span>
+          <button id="timer-toggle" class="ml-1 text-xs font-sans font-medium text-[#1d7fa6] hover:underline">Pause</button>
+        </div>
+
+        <button id="btn-reset-header" class="hidden px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-xs sm:text-sm font-medium text-amber-800 hover:bg-amber-100">
+          Reset for Next Student
+        </button>
+
+        <button id="btn-admin" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">
+          Teacher Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+    <!-- VIEW: HOME -->
+    <section id="view-home" class="space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm">
+        <div class="max-w-2xl">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-[#1d7fa6] border border-sky-200 mb-3">
+            Computer-Based Practice
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">IELTS Listening Practice Tests</h1>
+          <p class="text-slate-600 text-sm sm:text-base">
+            30 questions · 3 sections · Suggested time: 25–30 minutes. You will hear each passage only once. Answers are saved automatically and graded only after you submit.
+          </p>
+        </div>
+      </div>
+
+      <div id="test-list" class="grid gap-4"></div>
+    </section>
+
+    <!-- VIEW: ACTIVE TEST -->
+    <section id="view-test" class="hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <button id="btn-back-home" class="text-xs font-medium text-slate-500 hover:text-slate-800 mb-1 inline-flex items-center gap-1">
+            ← Back to Tests
+          </button>
+          <h2 id="active-test-title" class="text-xl font-bold text-slate-900">Electric Mobility &amp; Electric Vehicles</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Read the questions before listening. Write your answers in the spaces provided. Full score appears only after submission.</p>
+        </div>
+        <button id="btn-submit-top" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm transition">
+          Submit Test
+        </button>
+      </div>
+
+      <!-- Optional uploaded audio player
