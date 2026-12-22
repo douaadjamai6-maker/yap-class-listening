@@ -36,7 +36,6 @@
     }
     .correct-box { background: #ecfdf5; border: 1px solid #6ee7b7; }
     .wrong-box { background: #fef2f2; border: 1px solid #fca5a5; }
-    .ungraded-box { background: #f8fafc; border: 1px solid #cbd5e1; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -66,6 +65,10 @@
           <button id="timer-toggle" class="ml-1 text-xs font-sans font-medium text-[#1d7fa6] hover:underline">Pause</button>
         </div>
 
+        <button id="btn-glossary" class="hidden px-3 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">
+          Key Terms
+        </button>
+
         <button id="btn-reset-header" class="hidden px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-xs sm:text-sm font-medium text-amber-800 hover:bg-amber-100">
           Reset for Next Student
         </button>
@@ -89,7 +92,7 @@
           </span>
           <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">IELTS Listening Practice Tests</h1>
           <p class="text-slate-600 text-sm sm:text-base">
-            30 questions · 3 sections · Suggested time: 25–30 minutes. You will hear each passage only once. Answers are saved automatically and graded only after you submit.
+            30 questions · 3 parts · Suggested time: 25–30 minutes. Answers are saved automatically while you work and graded only after you submit.
           </p>
         </div>
       </div>
@@ -104,12 +107,616 @@
           <button id="btn-back-home" class="text-xs font-medium text-slate-500 hover:text-slate-800 mb-1 inline-flex items-center gap-1">
             ← Back to Tests
           </button>
-          <h2 id="active-test-title" class="text-xl font-bold text-slate-900">Electric Mobility &amp; Electric Vehicles</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Read the questions before listening. Write your answers in the spaces provided. Full score appears only after submission.</p>
+          <h2 id="active-test-title" class="text-xl font-bold text-slate-900">Architecture and Urban Planning</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Preview the questions before listening. Each part is read once. Your score is calculated when you submit.</p>
         </div>
         <button id="btn-submit-top" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm transition">
           Submit Test
         </button>
       </div>
 
-      <!-- Optional uploaded audio player
+      <!-- Optional uploaded audio player -->
+      <div id="audio-container" class="hidden bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Listening Recording</span>
+          <span id="audio-filename" class="text-xs text-slate-400"></span>
+        </div>
+        <audio id="test-audio" controls class="w-full"></audio>
+      </div>
+
+      <!-- Part Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button class="part-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-part="1">Part 1 (Q1–10)</button>
+        <button class="part-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-part="2">Part 2 (Q11–20)</button>
+        <button class="part-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-part="3">Part 3 (Q21–30)</button>
+      </div>
+
+      <!-- Key Terms Drawer -->
+      <div id="glossary-panel" class="hidden bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-slate-900">Key Terms Glossary (30 Terms)</h3>
+          <button id="btn-close-glossary" class="text-xs text-slate-500 hover:text-slate-800">Close ✕</button>
+        </div>
+        <div id="glossary-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
+      </div>
+
+      <!-- PART 1 -->
+      <div id="part-1-container" class="part-section bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="border-b border-slate-200 pb-3">
+          <h3 class="text-lg font-bold text-slate-900">Part 1: Questions 1–10</h3>
+          <p class="text-sm text-slate-600 mt-1">Complete the form below. Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
+          <h4 class="text-base font-bold text-slate-800 border-b border-slate-200 pb-2">Architecture Walking Tour: Booking Form</h4>
+          <div id="p1-form" class="space-y-3 text-sm sm:text-base"></div>
+        </div>
+      </div>
+
+      <!-- PART 2 -->
+      <div id="part-2-container" class="part-section hidden bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="border-b border-slate-200 pb-3">
+          <h3 class="text-lg font-bold text-slate-900">Part 2: Questions 11–20</h3>
+          <p class="text-sm text-slate-600 mt-1">Questions 11–15: Choose the correct letter, <strong>A, B or C</strong>.</p>
+        </div>
+        <div id="p2-mcq" class="space-y-5"></div>
+
+        <div class="border-t border-slate-200 pt-6 space-y-4">
+          <div>
+            <h4 class="text-base font-bold text-slate-900">Questions 16–20: Building Matching</h4>
+            <p class="text-sm text-slate-600 mt-1">What will each building be used for? Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 16–20.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 grid sm:grid-cols-2 gap-2 text-sm text-slate-800">
+            <div><strong>A</strong> — Artists' studios</div>
+            <div><strong>B</strong> — Food market</div>
+            <div><strong>C</strong> — Affordable housing</div>
+            <div><strong>D</strong> — Community theatre</div>
+            <div><strong>E</strong> — Offices</div>
+            <div><strong>F</strong> — Museum</div>
+          </div>
+          <div id="p2-matching" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- PART 3 -->
+      <div id="part-3-container" class="part-section hidden bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="border-b border-slate-200 pb-3">
+          <h3 class="text-lg font-bold text-slate-900">Part 3: Questions 21–30</h3>
+          <p class="text-sm text-slate-600 mt-1">Questions 21–25: Choose the correct letter, <strong>A, B or C</strong>.</p>
+        </div>
+        <div id="p3-mcq" class="space-y-5"></div>
+
+        <div class="border-t border-slate-200 pt-6 space-y-4">
+          <div>
+            <h4 class="text-base font-bold text-slate-900">Questions 26–30: Table Completion</h4>
+            <p class="text-sm text-slate-600 mt-1">Complete the table. Write <strong>NO MORE THAN TWO WORDS</strong> for each answer.</p>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead class="bg-slate-100 text-slate-800">
+                <tr>
+                  <th class="p-3 border-b border-slate-200">Building</th>
+                  <th class="p-3 border-b border-slate-200">Special feature</th>
+                  <th class="p-3 border-b border-slate-200">Problem</th>
+                </tr>
+              </thead>
+              <tbody id="p3-table" class="divide-y divide-slate-200 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Submit Bar -->
+      <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="text-sm text-slate-600">
+          Answered: <strong id="answered-count" class="text-slate-900">0</strong> / 30
+        </div>
+        <button id="btn-submit-bottom" class="px-6 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm transition">
+          Submit Test &amp; See Score
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW: RESULTS -->
+    <section id="view-results" class="hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm text-center space-y-4">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-[#1d7fa6] border border-sky-200">Test Complete</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Your Score</h2>
+        <div class="text-5xl font-extrabold text-[#1d7fa6]">
+          <span id="score-value">0</span><span class="text-2xl text-slate-400"> / 30</span>
+        </div>
+        <p id="score-percent" class="text-sm font-medium text-slate-600">0%</p>
+        <div class="pt-2 flex flex-wrap justify-center gap-3">
+          <button id="btn-reset-results" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm">
+            Reset for Next Student
+          </button>
+          <button id="btn-results-home" class="px-5 py-2.5 rounded-lg border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50">
+            Back to Home
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">Score Breakdown (Questions 1–30)</h3>
+        <div id="review-list" class="grid sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: ADMIN LOGIN -->
+    <section id="view-admin-login" class="hidden max-w-md mx-auto">
+      <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">Teacher Admin Login</h2>
+        <p class="text-sm text-slate-600">Enter your teacher passcode to manage answer keys or upload an MP3 audio file.</p>
+        <input id="admin-pass-input" type="password" placeholder="Enter passcode (default: teacher123)" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-[#1d7fa6]" />
+        <p id="admin-login-error" class="hidden text-xs text-red-600 font-medium">Incorrect passcode. Please try again.</p>
+        <div class="flex gap-2">
+          <button id="btn-admin-login" class="flex-1 px-4 py-2 rounded-lg bg-brand-blue text-white text-sm font-semibold">Login</button>
+          <button id="btn-admin-cancel" class="px-4 py-2 rounded-lg border border-slate-200 text-slate-700 text-sm font-medium">Cancel</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: ADMIN PANEL -->
+    <section id="view-admin-panel" class="hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Teacher Admin Panel</h2>
+          <p class="text-xs text-slate-500">Manage answer keys, upload MP3 audio, or reset student progress.</p>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-admin-reset-student" class="px-3.5 py-2 rounded-lg bg-amber-50 border border-amber-300 text-amber-800 text-xs font-semibold hover:bg-amber-100">
+            Reset Current Student
+          </button>
+          <button id="btn-admin-logout" class="px-3.5 py-2 rounded-lg border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50">
+            Exit Admin
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-3">
+        <h3 class="text-base font-bold text-slate-900">Optional Audio Upload (MP3)</h3>
+        <input id="admin-audio-upload" type="file" accept="audio/*" class="text-sm text-slate-600" />
+        <div id="admin-audio-status" class="text-xs text-slate-500"></div>
+      </div>
+
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Answer Key (Questions 1–30)</h3>
+            <p class="text-xs text-slate-500">Separate accepted alternatives with <code>/</code>.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-reset-keys" class="px-3 py-2 rounded-lg border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50">Restore Default Key</button>
+            <button id="btn-save-keys" class="px-4 py-2 rounded-lg bg-brand-blue text-white text-xs font-semibold">Save Answer Key</button>
+          </div>
+        </div>
+        <div id="admin-key-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm"></div>
+        <p id="admin-save-msg" class="hidden text-xs text-emerald-700 font-semibold">Answer key saved!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+    yap_class · IELTS Listening Practice
+  </footer>
+
+  <script>
+    const KEY_TERMS = [
+      ["architect", "a person who designs buildings"],
+      ["blueprint", "a detailed plan of a building"],
+      ["foundation", "the base of a building, under the ground"],
+      ["facade", "the front of a building"],
+      ["skyscraper", "a very tall building"],
+      ["renovation", "repairing and improving an old building"],
+      ["demolish", "to knock down a building"],
+      ["scaffolding", "a temporary metal frame around a building under work"],
+      ["planning permission", "official approval to build something"],
+      ["urban", "connected with cities"],
+      ["suburb", "a residential area on the edge of a city"],
+      ["infrastructure", "roads, bridges, pipes, and power systems"],
+      ["zoning", "rules about how land can be used"],
+      ["density", "how many people or buildings are in an area"],
+      ["pedestrian", "a person who is walking"],
+      ["public space", "an outdoor area that everyone can use"],
+      ["green roof", "a roof covered with plants"],
+      ["insulation", "material that keeps heat in"],
+      ["ventilation", "a system that brings in fresh air"],
+      ["timber", "wood used for building"],
+      ["reinforced concrete", "concrete made stronger with steel"],
+      ["prefabricated", "built in parts in a factory first"],
+      ["skyline", "the shape of buildings against the sky"],
+      ["layout", "the way things are arranged"],
+      ["mixed-use", "containing homes, shops, and offices together"],
+      ["affordable housing", "homes that people with lower incomes can pay for"],
+      ["congestion", "too much traffic"],
+      ["regeneration", "improving an old, run-down area"],
+      ["load-bearing", "able to carry weight"],
+      ["energy-efficient", "using little energy"]
+    ];
+
+    const PART1_FIELDS = [
+      { q: 1, label: "Date of tour (March):", suffix: "" },
+      { q: 2, label: "Surname:", suffix: "" },
+      { q: 3, label: "Number of people:", suffix: "" },
+      { q: 4, label: "Student ticket price (pounds):", suffix: "" },
+      { q: 5, label: "Start time:", suffix: "" },
+      { q: 6, label: "Meeting point: the", suffix: "" },
+      { q: 7, label: "Length of tour (hours):", suffix: "" },
+      { q: 8, label: "Tour finishes at the:", suffix: "" },
+      { q: 9, label: "Bring comfortable:", suffix: "" },
+      { q: 10, label: "Booking reference:", suffix: "" }
+    ];
+
+    const PART2_MCQ = [
+      { q: 11, prompt: "What was the Riverside Quarter originally used for?", opts: [["A", "Fishing"], ["B", "Shipbuilding"], ["C", "Textile factories"]] },
+      { q: 12, prompt: "When is the project now expected to be finished?", opts: [["A", "2025"], ["B", "2026"], ["C", "2027"]] },
+      { q: 13, prompt: "What is the total budget for the project?", opts: [["A", "85 million pounds"], ["B", "78 million pounds"], ["C", "150 million pounds"]] },
+      { q: 14, prompt: "What percentage of the apartments will be affordable housing?", opts: [["A", "40 percent"], ["B", "50 percent"], ["C", "30 percent"]] },
+      { q: 15, prompt: "What is the main purpose of the new pedestrian bridge?", opts: [["A", "To reduce traffic congestion"], ["B", "To attract tourists"], ["C", "To link two schools"]] }
+    ];
+
+    const PART2_MATCHING = [
+      { q: 16, building: "The Old Warehouse" },
+      { q: 17, building: "The Tower Block" },
+      { q: 18, building: "Crane House" },
+      { q: 19, building: "The Market Hall" },
+      { q: 20, building: "The Boat Shed" }
+    ];
+
+    const PART3_MCQ = [
+      { q: 21, prompt: "Why did Chloe choose Hartley School?", opts: [["A", "It is the oldest of the three"], ["B", "It is close enough to visit"], ["C", "The architect agreed to an interview"]] },
+      { q: 22, prompt: "Why will they use only three case studies?", opts: [["A", "There is not enough information"], ["B", "Their tutor advised it"], ["C", "The presentation has a time limit"]] },
+      { q: 23, prompt: "What will they use to show the energy use?", opts: [["A", "A short film"], ["B", "Photographs"], ["C", "Diagrams"]] },
+      { q: 24, prompt: "When will they next meet?", opts: [["A", "Wednesday afternoon"], ["B", "Tuesday morning"], ["C", "Thursday evening"]] },
+      { q: 25, prompt: "What will Ben do before the next meeting?", opts: [["A", "Write the introduction"], ["B", "Email the school"], ["C", "Find more statistics"]] }
+    ];
+
+    const DEFAULT_ANSWER_KEY = {
+      1: "13th/sunday 13th/13/march 13th/13th march",
+      2: "okonkwo",
+      3: "4/four",
+      4: "9/9 pounds/£9",
+      5: "10.15/ten fifteen/10:15",
+      6: "clock tower",
+      7: "2.5/two and a half/2.5 hours",
+      8: "glass pavilion",
+      9: "shoes/comfortable shoes",
+      10: "gw4417/g-w 4417/gw 4417",
+      11: "B",
+      12: "C",
+      13: "A",
+      14: "C",
+      15: "A",
+      16: "A",
+      17: "C",
+      18: "F",
+      19: "B",
+      20: "D",
+      21: "B",
+      22: "C",
+      23: "C",
+      24: "A",
+      25: "A",
+      26: "green",
+      27: "maintenance",
+      28: "south",
+      29: "winter",
+      30: "timber"
+    };
+
+    const STORAGE_KEYS = {
+      ANSWERS: "yap_ielts_arch_answers_v1",
+      ANSWER_KEY: "yap_ielts_arch_key_v1",
+      SUBMITTED: "yap_ielts_arch_submitted_v1",
+      PASSCODE: "yap_ielts_passcode_v1",
+      TIMER: "yap_ielts_arch_timer_v1"
+    };
+
+    let state = {
+      answers: JSON.parse(localStorage.getItem(STORAGE_KEYS.ANSWERS) || "{}"),
+      answerKey: JSON.parse(localStorage.getItem(STORAGE_KEYS.ANSWER_KEY) || "null") || { ...DEFAULT_ANSWER_KEY },
+      submitted: localStorage.getItem(STORAGE_KEYS.SUBMITTED) === "true",
+      passcode: localStorage.getItem(STORAGE_KEYS.PASSCODE) || "teacher123",
+      secondsLeft: parseInt(localStorage.getItem(STORAGE_KEYS.TIMER) || "1800", 10),
+      timerRunning: false,
+      timerInterval: null
+    };
+
+    function normalize(str) {
+      return (str || "").toString().trim().toLowerCase().replace(/[^a-z0-9.]+/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    function checkAnswer(q, userVal) {
+      const rawKey = (state.answerKey[q] || "").toString().trim();
+      if (!rawKey) return false;
+      const uNorm = normalize(userVal);
+      if (!uNorm) return false;
+      const accepted = rawKey.split("/").map(s => normalize(s));
+      return accepted.includes(uNorm);
+    }
+
+    function saveAnswers() {
+      localStorage.setItem(STORAGE_KEYS.ANSWERS, JSON.stringify(state.answers));
+      updateAnsweredCount();
+    }
+
+    function updateAnsweredCount() {
+      let count = 0;
+      for (let q = 1; q <= 30; q++) {
+        if ((state.answers[q] || "").toString().trim() !== "") count++;
+      }
+      document.getElementById("answered-count").textContent = count;
+    }
+
+    function showView(id) {
+      ["view-home", "view-test", "view-results", "view-admin-login", "view-admin-panel"].forEach(v => {
+        document.getElementById(v).classList.add("hidden");
+      });
+      document.getElementById(id).classList.remove("hidden");
+      const inTest = id === "view-test";
+      document.getElementById("timer-display").classList.toggle("hidden", !inTest);
+      document.getElementById("timer-display").classList.toggle("flex", inTest);
+      document.getElementById("btn-glossary").classList.toggle("hidden", !inTest);
+      document.getElementById("btn-reset-header").classList.toggle("hidden", !(inTest || id === "view-results"));
+    }
+
+    function switchPart(partNum) {
+      document.querySelectorAll(".part-section").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`part-${partNum}-container`).classList.remove("hidden");
+      document.querySelectorAll(".part-tab").forEach(btn => {
+        const active = Number(btn.dataset.part) === partNum;
+        btn.className = active
+          ? "part-tab px-4 py-2 rounded-lg text-sm font-semibold border border-[#1d7fa6] bg-[#1d7fa6] text-white transition"
+          : "part-tab px-4 py-2 rounded-lg text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition";
+      });
+    }
+
+    function renderTimer() {
+      const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, "0");
+      const s = String(state.secondsLeft % 60).padStart(2, "0");
+      document.getElementById("timer-text").textContent = `${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      state.timerRunning = true;
+      document.getElementById("timer-toggle").textContent = "Pause";
+      state.timerInterval = setInterval(() => {
+        if (!state.timerRunning) return;
+        if (state.secondsLeft > 0) {
+          state.secondsLeft--;
+          localStorage.setItem(STORAGE_KEYS.TIMER, String(state.secondsLeft));
+          renderTimer();
+        }
+      }, 1000);
+    }
+
+    function resetForNextStudent() {
+      if (!confirm("Reset all answers and timer for the next student?")) return;
+      state.answers = {};
+      state.submitted = false;
+      state.secondsLeft = 1800;
+      localStorage.removeItem(STORAGE_KEYS.ANSWERS);
+      localStorage.removeItem(STORAGE_KEYS.SUBMITTED);
+      localStorage.setItem(STORAGE_KEYS.TIMER, "1800");
+      renderTest();
+      renderTimer();
+      switchPart(1);
+      showView("view-test");
+      startTimer();
+    }
+
+    function renderMCQ(containerId, items) {
+      document.getElementById(containerId).innerHTML = items.map(item => `
+        <div class="space-y-2">
+          <div class="flex items-start gap-2">
+            <span class="q-badge">${item.q}</span>
+            <p class="font-medium text-slate-900 text-sm sm:text-base">${item.prompt}</p>
+          </div>
+          <div class="pl-8 space-y-1.5">
+            ${item.opts.map(([letter, text]) => `
+              <label class="flex items-center gap-2.5 p-2 rounded-lg border border-slate-200 hover:bg-slate-50 cursor-pointer text-sm">
+                <input type="radio" name="q-${item.q}" data-q="${item.q}" value="${letter}" ${state.answers[item.q] === letter ? "checked" : ""} class="accent-[#1d7fa6]" />
+                <span><strong>${letter}</strong> ${text}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderTest() {
+      document.getElementById("glossary-grid").innerHTML = KEY_TERMS.map(
+        ([t, m]) => `<div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><strong class="text-slate-900">${t}:</strong> <span class="text-slate-600">${m}</span></div>`
+      ).join("");
+
+      document.getElementById("p1-form").innerHTML = PART1_FIELDS.map(f => `
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="q-badge">${f.q}</span>
+          <label class="font-medium text-slate-800">${f.label}</label>
+          <input type="text" class="blank-input" data-q="${f.q}" value="${(state.answers[f.q] || "").replace(/"/g, '&quot;')}" placeholder="Type answer..." />
+        </div>
+      `).join("");
+
+      renderMCQ("p2-mcq", PART2_MCQ);
+
+      document.getElementById("p2-matching").innerHTML = PART2_MATCHING.map(item => `
+        <div class="flex items-center justify-between gap-4 bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm">
+          <div class="flex items-center gap-2">
+            <span class="q-badge">${item.q}</span>
+            <span class="font-semibold text-slate-800">${item.building}</span>
+          </div>
+          <select data-q="${item.q}" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-sm font-medium focus:outline-none focus:border-[#1d7fa6]">
+            <option value="">Select A–F</option>
+            ${["A","B","C","D","E","F"].map(l => `<option value="${l}" ${state.answers[item.q] === l ? "selected" : ""}>${l}</option>`).join("")}
+          </select>
+        </div>
+      `).join("");
+
+      renderMCQ("p3-mcq", PART3_MCQ);
+
+      const inp = (q, ph) => `<input type="text" class="blank-input min-w-[120px]" data-q="${q}" value="${(state.answers[q] || "").replace(/"/g, '&quot;')}" placeholder="${ph}" />`;
+      document.getElementById("p3-table").innerHTML = `
+        <tr>
+          <td class="p-3 font-semibold text-slate-800">Hartley School</td>
+          <td class="p-3"><div class="flex items-center gap-1.5"><span class="q-badge">26</span>${inp(26, "feature")} roof with plants</div></td>
+          <td class="p-3"><div class="flex items-center gap-1.5"><span class="q-badge">27</span>expensive ${inp(27, "problem")}</div></td>
+        </tr>
+        <tr>
+          <td class="p-3 font-semibold text-slate-800">Orion Tower</td>
+          <td class="p-3"><div class="flex items-center gap-1.5"><span class="q-badge">28</span>solar panels on the ${inp(28, "side")} side</div></td>
+          <td class="p-3"><div class="flex items-center gap-1.5"><span class="q-badge">29</span>produces little energy in ${inp(29, "season")}</div></td>
+        </tr>
+        <tr>
+          <td class="p-3 font-semibold text-slate-800">Fenwick Houses</td>
+          <td class="p-3"><div class="flex items-center gap-1.5"><span class="q-badge">30</span>walls made of recycled ${inp(30, "material")}</div></td>
+          <td class="p-3 text-slate-600">cost more than normal housing</td>
+        </tr>
+      `;
+
+      document.querySelectorAll("[data-q]").forEach(el => {
+        const evt = el.tagName === "SELECT" || el.type === "radio" ? "change" : "input";
+        el.addEventListener(evt, (e) => {
+          state.answers[e.target.dataset.q] = e.target.value;
+          saveAnswers();
+        });
+      });
+
+      updateAnsweredCount();
+    }
+
+    function renderHome() {
+      document.getElementById("test-list").innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">3 Parts · 30 Questions</span>
+              ${state.submitted ? '<span class="px-2 py-0.5 rounded text-xs font-semibold bg-sky-50 text-[#1d7fa6] border border-sky-200">Submitted</span>' : ''}
+            </div>
+            <h2 class="text-lg font-bold text-slate-900">Architecture and Urban Planning</h2>
+            <p class="text-sm text-slate-500">Part 1: Booking form · Part 2: Multiple choice &amp; Building matching · Part 3: Multiple choice &amp; Table completion</p>
+          </div>
+          <button id="btn-start-arch" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm whitespace-nowrap">
+            ${state.submitted ? "View Results" : "Start Test"}
+          </button>
+        </div>
+      `;
+      document.getElementById("btn-start-arch").addEventListener("click", () => {
+        if (state.submitted) {
+          renderResults();
+          showView("view-results");
+        } else {
+          renderTest();
+          switchPart(1);
+          showView("view-test");
+          renderTimer();
+          startTimer();
+        }
+      });
+    }
+
+    function submitTest() {
+      if (!confirm("Submit your test and view your score?")) return;
+      state.submitted = true;
+      state.timerRunning = false;
+      localStorage.setItem(STORAGE_KEYS.SUBMITTED, "true");
+      renderResults();
+      showView("view-results");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Displays only the student's answer and whether it is correct/incorrect (no answer key leaked)
+    function renderResults() {
+      let score = 0;
+      const review = [];
+      for (let q = 1; q <= 30; q++) {
+        const userAns = (state.answers[q] || "").toString().trim();
+        const isCorrect = checkAnswer(q, userAns);
+        if (isCorrect) score++;
+        review.push({ q, userAns: userAns || "(blank)", isCorrect });
+      }
+      document.getElementById("score-value").textContent = score;
+      document.getElementById("score-percent").textContent = `${Math.round((score / 30) * 100)}% correct`;
+      document.getElementById("review-list").innerHTML = review.map(r => `
+        <div class="rounded-lg p-3 text-sm ${r.isCorrect ? "correct-box" : "wrong-box"}">
+          <div class="flex items-center justify-between font-semibold">
+            <span>Question ${r.q}</span>
+            <span>${r.isCorrect ? "✓ Correct" : "✗ Incorrect"}</span>
+          </div>
+          <div class="mt-1 text-slate-700">Your answer: <strong>${r.userAns}</strong></div>
+        </div>
+      `).join("");
+    }
+
+    function renderAdminKeys() {
+      document.getElementById("admin-key-grid").innerHTML = Array.from({ length: 30 }, (_, i) => {
+        const q = i + 1;
+        return `
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
+            <span class="q-badge">${q}</span>
+            <input type="text" data-key-q="${q}" value="${(state.answerKey[q] || "").replace(/"/g, '&quot;')}" class="flex-1 border border-slate-300 rounded px-2 py-1 text-xs bg-white" />
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".part-tab").forEach(btn => btn.addEventListener("click", () => switchPart(Number(btn.dataset.part))));
+    document.getElementById("btn-back-home").addEventListener("click", () => { renderHome(); showView("view-home"); });
+    document.getElementById("btn-results-home").addEventListener("click", () => { renderHome(); showView("view-home"); });
+    document.getElementById("btn-submit-top").addEventListener("click", submitTest);
+    document.getElementById("btn-submit-bottom").addEventListener("click", submitTest);
+    document.getElementById("btn-reset-header").addEventListener("click", resetForNextStudent);
+    document.getElementById("btn-reset-results").addEventListener("click", resetForNextStudent);
+    document.getElementById("btn-glossary").addEventListener("click", () => document.getElementById("glossary-panel").classList.toggle("hidden"));
+    document.getElementById("btn-close-glossary").addEventListener("click", () => document.getElementById("glossary-panel").classList.add("hidden"));
+    document.getElementById("timer-toggle").addEventListener("click", () => {
+      state.timerRunning = !state.timerRunning;
+      document.getElementById("timer-toggle").textContent = state.timerRunning ? "Pause" : "Resume";
+    });
+
+    document.getElementById("btn-admin").addEventListener("click", () => {
+      document.getElementById("admin-pass-input").value = "";
+      document.getElementById("admin-login-error").classList.add("hidden");
+      showView("view-admin-login");
+    });
+    document.getElementById("btn-admin-cancel").addEventListener("click", () => { renderHome(); showView("view-home"); });
+    document.getElementById("btn-admin-login").addEventListener("click", () => {
+      if (document.getElementById("admin-pass-input").value === state.passcode) {
+        renderAdminKeys();
+        showView("view-admin-panel");
+      } else {
+        document.getElementById("admin-login-error").classList.remove("hidden");
+      }
+    });
+    document.getElementById("btn-admin-logout").addEventListener("click", () => { renderHome(); showView("view-home"); });
+    document.getElementById("btn-admin-reset-student").addEventListener("click", resetForNextStudent);
+    document.getElementById("btn-save-keys").addEventListener("click", () => {
+      document.querySelectorAll("[data-key-q]").forEach(inp => {
+        state.answerKey[inp.dataset.keyQ] = inp.value.trim();
+      });
+      localStorage.setItem(STORAGE_KEYS.ANSWER_KEY, JSON.stringify(state.answerKey));
+      const msg = document.getElementById("admin-save-msg");
+      msg.classList.remove("hidden");
+      setTimeout(() => msg.classList.add("hidden"), 2500);
+    });
+    document.getElementById("btn-reset-keys").addEventListener("click", () => {
+      if (!confirm("Restore the default Architecture answer key?")) return;
+      state.answerKey = { ...DEFAULT_ANSWER_KEY };
+      localStorage.setItem(STORAGE_KEYS.ANSWER_KEY, JSON.stringify(state.answerKey));
+      renderAdminKeys();
+    });
+
+    document.getElementById("admin-audio-upload").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById("test-audio").src = URL.createObjectURL(file);
+      document.getElementById("audio-filename").textContent = file.name;
+      document.getElementById("audio-container").classList.remove("hidden");
+      document.getElementById("admin-audio-status").textContent = `Loaded: ${file.name}`;
+    });
+
+    renderHome();
+    showView("view-home");
+  </script>
+</body>
+</html>
