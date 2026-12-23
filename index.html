@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_code = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -92,7 +92,7 @@
           </span>
           <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">IELTS Listening Practice Tests</h1>
           <p class="text-slate-600 text-sm sm:text-base">
-            30 questions · 3 parts · Suggested time: 25–30 minutes. Answers are saved automatically while you work and graded only after you submit.
+            30 questions · 3 parts · Suggested time: 25–30 minutes. Answers are saved automatically while you work and graded with flexible equivalent matching and an estimated IELTS band.
           </p>
         </div>
       </div>
@@ -107,8 +107,8 @@
           <button id="btn-back-home" class="text-xs font-medium text-slate-500 hover:text-slate-800 mb-1 inline-flex items-center gap-1">
             ← Back to Tests
           </button>
-          <h2 id="active-test-title" class="text-xl font-bold text-slate-900">Architecture and Urban Planning</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Preview the questions before listening. Each part is read once. Your score is calculated when you submit.</p>
+          <h2 id="active-test-title" class="text-xl font-bold text-slate-900">Food and Agriculture</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Preview the questions before listening. Each part is read once. Equivalent formats (numbers/words, time formats, plurals) are accepted.</p>
         </div>
         <button id="btn-submit-top" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm transition">
           Submit Test
@@ -147,7 +147,7 @@
           <p class="text-sm text-slate-600 mt-1">Complete the form below. Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</p>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
-          <h4 class="text-base font-bold text-slate-800 border-b border-slate-200 pb-2">Architecture Walking Tour: Booking Form</h4>
+          <h4 class="text-base font-bold text-slate-800 border-b border-slate-200 pb-2">Farm Tour and Cooking Workshop: Booking Form</h4>
           <div id="p1-form" class="space-y-3 text-sm sm:text-base"></div>
         </div>
       </div>
@@ -162,16 +162,16 @@
 
         <div class="border-t border-slate-200 pt-6 space-y-4">
           <div>
-            <h4 class="text-base font-bold text-slate-900">Questions 16–20: Building Matching</h4>
-            <p class="text-sm text-slate-600 mt-1">What will each building be used for? Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 16–20.</p>
+            <h4 class="text-base font-bold text-slate-900">Questions 16–20: Field Matching</h4>
+            <p class="text-sm text-slate-600 mt-1">What is kept or grown in each field? Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 16–20.</p>
           </div>
           <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 grid sm:grid-cols-2 gap-2 text-sm text-slate-800">
-            <div><strong>A</strong> — Artists' studios</div>
-            <div><strong>B</strong> — Food market</div>
-            <div><strong>C</strong> — Affordable housing</div>
-            <div><strong>D</strong> — Community theatre</div>
-            <div><strong>E</strong> — Offices</div>
-            <div><strong>F</strong> — Museum</div>
+            <div><strong>A</strong> — Wheat</div>
+            <div><strong>B</strong> — Potatoes</div>
+            <div><strong>C</strong> — Cattle</div>
+            <div><strong>D</strong> — Apples</div>
+            <div><strong>E</strong> — Sheep</div>
+            <div><strong>F</strong> — Tomatoes</div>
           </div>
           <div id="p2-matching" class="space-y-3"></div>
         </div>
@@ -187,21 +187,10 @@
 
         <div class="border-t border-slate-200 pt-6 space-y-4">
           <div>
-            <h4 class="text-base font-bold text-slate-900">Questions 26–30: Table Completion</h4>
-            <p class="text-sm text-slate-600 mt-1">Complete the table. Write <strong>NO MORE THAN TWO WORDS</strong> for each answer.</p>
+            <h4 class="text-base font-bold text-slate-900">Questions 26–30: Sentence Completion</h4>
+            <p class="text-sm text-slate-600 mt-1">Complete the sentences. Write <strong>ONE WORD ONLY</strong> for each answer.</p>
           </div>
-          <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-sm text-left border-collapse">
-              <thead class="bg-slate-100 text-slate-800">
-                <tr>
-                  <th class="p-3 border-b border-slate-200">Building</th>
-                  <th class="p-3 border-b border-slate-200">Special feature</th>
-                  <th class="p-3 border-b border-slate-200">Problem</th>
-                </tr>
-              </thead>
-              <tbody id="p3-table" class="divide-y divide-slate-200 bg-white"></tbody>
-            </table>
-          </div>
+          <div id="p3-sentences" class="space-y-3 text-sm sm:text-base"></div>
         </div>
       </div>
 
@@ -224,7 +213,10 @@
         <div class="text-5xl font-extrabold text-[#1d7fa6]">
           <span id="score-value">0</span><span class="text-2xl text-slate-400"> / 30</span>
         </div>
-        <p id="score-percent" class="text-sm font-medium text-slate-600">0%</p>
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-sm font-bold text-slate-800">
+          Estimated IELTS Band: <span id="band-value" class="text-[#1d7fa6]">4.0</span>
+        </div>
+        <p id="score-percent" class="text-sm font-medium text-slate-600">0% correct · Estimated from a 30-question scale</p>
         <div class="pt-2 flex flex-wrap justify-center gap-3">
           <button id="btn-reset-results" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm">
             Reset for Next Student
@@ -236,7 +228,7 @@
       </div>
 
       <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
-        <h3 class="text-lg font-bold text-slate-900">Score Breakdown (Questions 1–30)</h3>
+        <h3 class="text-lg font-bold text-slate-900">Answer Comparison (Questions 1–30)</h3>
         <div id="review-list" class="grid sm:grid-cols-2 gap-3"></div>
       </div>
     </section>
@@ -302,114 +294,122 @@
 
   <script>
     const KEY_TERMS = [
-      ["architect", "a person who designs buildings"],
-      ["blueprint", "a detailed plan of a building"],
-      ["foundation", "the base of a building, under the ground"],
-      ["facade", "the front of a building"],
-      ["skyscraper", "a very tall building"],
-      ["renovation", "repairing and improving an old building"],
-      ["demolish", "to knock down a building"],
-      ["scaffolding", "a temporary metal frame around a building under work"],
-      ["planning permission", "official approval to build something"],
-      ["urban", "connected with cities"],
-      ["suburb", "a residential area on the edge of a city"],
-      ["infrastructure", "roads, bridges, pipes, and power systems"],
-      ["zoning", "rules about how land can be used"],
-      ["density", "how many people or buildings are in an area"],
-      ["pedestrian", "a person who is walking"],
-      ["public space", "an outdoor area that everyone can use"],
-      ["green roof", "a roof covered with plants"],
-      ["insulation", "material that keeps heat in"],
-      ["ventilation", "a system that brings in fresh air"],
-      ["timber", "wood used for building"],
-      ["reinforced concrete", "concrete made stronger with steel"],
-      ["prefabricated", "built in parts in a factory first"],
-      ["skyline", "the shape of buildings against the sky"],
-      ["layout", "the way things are arranged"],
-      ["mixed-use", "containing homes, shops, and offices together"],
-      ["affordable housing", "homes that people with lower incomes can pay for"],
-      ["congestion", "too much traffic"],
-      ["regeneration", "improving an old, run-down area"],
-      ["load-bearing", "able to carry weight"],
-      ["energy-efficient", "using little energy"]
+      ["harvest", "to gather crops when they are ready · الحصاد"],
+      ["crop", "a plant grown for food · محصول"],
+      ["livestock", "farm animals · الماشية"],
+      ["organic", "grown without artificial chemicals · عضوي"],
+      ["fertiliser", "a substance added to soil to help plants grow · سماد"],
+      ["pesticide", "a chemical that kills insects that harm crops · مبيد حشري"],
+      ["irrigation", "bringing water to crops · الري"],
+      ["soil", "the top layer of earth where plants grow · التربة"],
+      ["yield", "the amount of food a farm produces · الغلة"],
+      ["farmland", "land used for farming · أرض زراعية"],
+      ["greenhouse", "a glass building for growing plants · بيت زجاجي"],
+      ["seed", "the small part of a plant that grows into a new one · بذرة"],
+      ["dairy", "milk and products made from milk · منتجات الألبان"],
+      ["grain", "cereal crops like wheat and rice · الحبوب"],
+      ["ingredient", "one of the foods used to make a dish · مكون"],
+      ["recipe", "instructions for cooking a dish · وصفة"],
+      ["processed food", "food changed or packaged in a factory · طعام مصنع"],
+      ["preservative", "a substance that keeps food fresh for longer · مادة حافظة"],
+      ["food waste", "food that is thrown away · هدر الطعام"],
+      ["supply chain", "the steps that bring a product from farm to shop · سلسلة التوريد"],
+      ["import", "to bring goods in from another country · استيراد"],
+      ["export", "to send goods to another country · تصدير"],
+      ["surplus", "more than is needed · فائض"],
+      ["famine", "a serious lack of food in a region · مجاعة"],
+      ["sustainable farming", "farming that protects the land for the future · زراعة مستدامة"],
+      ["vegetarian", "a person who does not eat meat · نباتي"],
+      ["vegan", "a person who eats no animal products at all · نباتي صرف"],
+      ["local produce", "food grown close to where it is sold · منتجات محلية"],
+      ["menu", "the list of dishes you can order · قائمة الطعام"],
+      ["chef", "a professional cook · طاه"]
     ];
 
     const PART1_FIELDS = [
-      { q: 1, label: "Date of tour (March):", suffix: "" },
-      { q: 2, label: "Surname:", suffix: "" },
-      { q: 3, label: "Number of people:", suffix: "" },
-      { q: 4, label: "Student ticket price (pounds):", suffix: "" },
-      { q: 5, label: "Start time:", suffix: "" },
-      { q: 6, label: "Meeting point: the", suffix: "" },
-      { q: 7, label: "Length of tour (hours):", suffix: "" },
-      { q: 8, label: "Tour finishes at the:", suffix: "" },
-      { q: 9, label: "Bring comfortable:", suffix: "" },
-      { q: 10, label: "Booking reference:", suffix: "" }
+      { q: 1, label: "Date of visit (April):" },
+      { q: 2, label: "Surname:" },
+      { q: 3, label: "Child's age:" },
+      { q: 4, label: "Adult ticket price (pounds):" },
+      { q: 5, label: "Tour starts at:" },
+      { q: 6, label: "Dietary requirement:" },
+      { q: 7, label: "Bring waterproof:" },
+      { q: 8, label: "Lunch uses vegetables from the:" },
+      { q: 9, label: "Car park is behind the:" },
+      { q: 10, label: "Booking reference:" }
     ];
 
     const PART2_MCQ = [
-      { q: 11, prompt: "What was the Riverside Quarter originally used for?", opts: [["A", "Fishing"], ["B", "Shipbuilding"], ["C", "Textile factories"]] },
-      { q: 12, prompt: "When is the project now expected to be finished?", opts: [["A", "2025"], ["B", "2026"], ["C", "2027"]] },
-      { q: 13, prompt: "What is the total budget for the project?", opts: [["A", "85 million pounds"], ["B", "78 million pounds"], ["C", "150 million pounds"]] },
-      { q: 14, prompt: "What percentage of the apartments will be affordable housing?", opts: [["A", "40 percent"], ["B", "50 percent"], ["C", "30 percent"]] },
-      { q: 15, prompt: "What is the main purpose of the new pedestrian bridge?", opts: [["A", "To reduce traffic congestion"], ["B", "To attract tourists"], ["C", "To link two schools"]] }
+      { q: 11, prompt: "In which year did the farm receive its organic certification?", opts: [["A", "2005"], ["B", "2010"], ["C", "2015"]] },
+      { q: 12, prompt: "What does the manager say is the farm's biggest challenge?", opts: [["A", "Finding enough workers"], ["B", "The unpredictable weather"], ["C", "Damage from pests"]] },
+      { q: 13, prompt: "What proportion of the farm's produce is sold locally?", opts: [["A", "About 60 percent"], ["B", "About 40 percent"], ["C", "About 80 percent"]] },
+      { q: 14, prompt: "Why does the farm avoid chemical pesticides?", opts: [["A", "They are too expensive"], ["B", "Customers asked for it"], ["C", "They harm helpful insects"]] },
+      { q: 15, prompt: "What can visitors do at the end of the tour?", opts: [["A", "Taste some of the farm's products"], ["B", "Pick their own vegetables"], ["C", "Feed the animals"]] }
     ];
 
     const PART2_MATCHING = [
-      { q: 16, building: "The Old Warehouse" },
-      { q: 17, building: "The Tower Block" },
-      { q: 18, building: "Crane House" },
-      { q: 19, building: "The Market Hall" },
-      { q: 20, building: "The Boat Shed" }
+      { q: 16, field: "North Field" },
+      { q: 17, field: "South Field" },
+      { q: 18, field: "East Field" },
+      { q: 19, field: "West Field" },
+      { q: 20, field: "River Field" }
     ];
 
     const PART3_MCQ = [
-      { q: 21, prompt: "Why did Chloe choose Hartley School?", opts: [["A", "It is the oldest of the three"], ["B", "It is close enough to visit"], ["C", "The architect agreed to an interview"]] },
-      { q: 22, prompt: "Why will they use only three case studies?", opts: [["A", "There is not enough information"], ["B", "Their tutor advised it"], ["C", "The presentation has a time limit"]] },
-      { q: 23, prompt: "What will they use to show the energy use?", opts: [["A", "A short film"], ["B", "Photographs"], ["C", "Diagrams"]] },
-      { q: 24, prompt: "When will they next meet?", opts: [["A", "Wednesday afternoon"], ["B", "Tuesday morning"], ["C", "Thursday evening"]] },
-      { q: 25, prompt: "What will Ben do before the next meeting?", opts: [["A", "Write the introduction"], ["B", "Email the school"], ["C", "Find more statistics"]] }
+      { q: 21, prompt: "Why did the students choose the canteen for their project?", opts: [["A", "It was easy to reach"], ["B", "Their tutor chose it for them"], ["C", "The manager wanted advice"]] },
+      { q: 22, prompt: "How long did they collect data for?", opts: [["A", "One week"], ["B", "Two weeks"], ["C", "Three weeks"]] },
+      { q: 23, prompt: "What problem did they have while collecting data?", opts: [["A", "Some students used the wrong bins"], ["B", "The scales were inaccurate"], ["C", "Staff refused to help"]] },
+      { q: 24, prompt: "What does Jess think about charging for extra food?", opts: [["A", "It would be a good idea"], ["B", "It would be unfair to some students"], ["C", "It would be too complicated"]] },
+      { q: 25, prompt: "Which recommendation will they present first?", opts: [["A", "An app for selling leftovers"], ["B", "Posters"], ["C", "Smaller portions"]] }
+    ];
+
+    const PART3_SENTENCES = [
+      { q: 26, before: "The canteen throws away about", after: "kilograms of food each day." },
+      { q: 27, before: "The food wasted most is", after: "." },
+      { q: 28, before: "Waste is highest on", after: "." },
+      { q: 29, before: "Their main recommendation is smaller", after: "." },
+      { q: 30, before: "Posters will be put near the", after: "." }
     ];
 
     const DEFAULT_ANSWER_KEY = {
-      1: "13th/sunday 13th/13/march 13th/13th march",
-      2: "okonkwo",
-      3: "4/four",
-      4: "9/9 pounds/£9",
-      5: "10.15/ten fifteen/10:15",
-      6: "clock tower",
-      7: "2.5/two and a half/2.5 hours",
-      8: "glass pavilion",
-      9: "shoes/comfortable shoes",
-      10: "gw4417/g-w 4417/gw 4417",
-      11: "B",
-      12: "C",
+      1: "8th/8/april 8th/8th april/wednesday 8th",
+      2: "delacroix",
+      3: "9/nine",
+      4: "32/32 pounds/£32",
+      5: "10.30/half past ten/10:30/10 30",
+      6: "vegetarian",
+      7: "boots/waterproof boots",
+      8: "greenhouse/the greenhouse",
+      9: "barn/old barn/the old barn",
+      10: "hf5528/h-f 5528/hf 5528",
+      11: "C",
+      12: "B",
       13: "A",
       14: "C",
       15: "A",
-      16: "A",
-      17: "C",
-      18: "F",
-      19: "B",
-      20: "D",
-      21: "B",
-      22: "C",
-      23: "C",
-      24: "A",
-      25: "A",
-      26: "green",
-      27: "maintenance",
-      28: "south",
-      29: "winter",
-      30: "timber"
+      16: "E",
+      17: "B",
+      18: "A",
+      19: "D",
+      20: "C",
+      21: "C",
+      22: "B",
+      23: "A",
+      24: "B",
+      25: "C",
+      26: "80/eighty",
+      27: "bread",
+      28: "fridays/friday",
+      29: "portions/portion",
+      30: "exit/the exit"
     };
 
     const STORAGE_KEYS = {
-      ANSWERS: "yap_ielts_arch_answers_v1",
-      ANSWER_KEY: "yap_ielts_arch_key_v1",
-      SUBMITTED: "yap_ielts_arch_submitted_v1",
+      ANSWERS: "yap_ielts_food_answers_v1",
+      ANSWER_KEY: "yap_ielts_food_key_v1",
+      SUBMITTED: "yap_ielts_food_submitted_v1",
       PASSCODE: "yap_ielts_passcode_v1",
-      TIMER: "yap_ielts_arch_timer_v1"
+      TIMER: "yap_ielts_food_timer_v1"
     };
 
     let state = {
@@ -422,17 +422,107 @@
       timerInterval: null
     };
 
-    function normalize(str) {
-      return (str || "").toString().trim().toLowerCase().replace(/[^a-z0-9.]+/g, " ").replace(/\s+/g, " ").trim();
+    const WORD_NUMBERS = {
+      one: "1", two: "2", three: "3", four: "4", five: "5",
+      six: "6", seven: "7", eight: "8", nine: "9", ten: "10",
+      eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15",
+      sixteen: "16", seventeen: "17", eighteen: "18", nineteen: "19", twenty: "20",
+      thirty: "30", forty: "40", fifty: "50", sixty: "60", seventy: "70",
+      eighty: "80", ninety: "90"
+    };
+
+    function expandFlexibleTokens(raw) {
+      let s = (raw || "").toString().toLowerCase().trim();
+      if (!s) return [];
+      const variants = new Set();
+
+      const add = (val) => {
+        const cleaned = val
+          .replace(/\\b(h|hrs|hours|hour|mins|min|minutes|minute|pounds|pound|pence|p)\\b/g, " ")
+          .replace(/[£$€]/g, " ")
+          .replace(/\\b(the|a|an)\\b/g, " ")
+          .replace(/[^a-z0-9:.]+/g, " ")
+          .replace(/\\s+/g, " ")
+          .trim();
+        if (cleaned) variants.add(cleaned);
+      };
+
+      add(s);
+
+      // Convert duration/time expressions like "2.5h", "2:30h", "two and a half hours", "two hours and thirty minutes"
+      const timeColon = s.match(/\\b(\\d{1,2})[:.](\\d{2})\\b/);
+      if (timeColon) {
+        const h = parseInt(timeColon[1], 10);
+        const m = parseInt(timeColon[2], 10);
+        add(`${h}.${m}`);
+        add(`${h}:${String(m).padStart(2, "0")}`);
+        if (m === 30) {
+          add(`${h}.5`);
+          add(`half past ${h}`);
+        }
+      }
+
+      const halfPast = s.match(/\\bhalf past (\\w+|\\d{1,2})\\b/);
+      if (halfPast) {
+        const hRaw = WORD_NUMBERS[halfPast[1]] || halfPast[1];
+        add(`${hRaw}.30`);
+        add(`${hRaw}:30`);
+        add(`${hRaw}.5`);
+      }
+
+      const numWords = s.replace(/\\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\\b/g, m => WORD_NUMBERS[m]);
+      add(numWords);
+
+      const halfMatch = numWords.match(/\\b(\\d+)\\s+(?:hours?\\s+)?and\\s+(?:a\\s+half|half|30\\s*minutes?)\\b/);
+      if (halfMatch) {
+        const base = parseInt(halfMatch[1], 10);
+        add(`${base}.5`);
+        add(`${base}.30`);
+        add(`${base}:30`);
+      }
+
+      Array.from(variants).forEach(v => {
+        if (v.endsWith("ies") && v.length > 4) add(v.slice(0, -3) + "y");
+        else if (v.endsWith("es") && v.length > 4) add(v.slice(0, -2));
+        else if (v.endsWith("s") && v.length > 3) add(v.slice(0, -1));
+      });
+
+      return Array.from(variants);
+    }
+
+    function getExpectedDisplay(q) {
+      const rawKey = (state.answerKey[q] || "").toString().trim();
+      if (!rawKey) return "Not set";
+      return rawKey.split("/")[0].trim();
     }
 
     function checkAnswer(q, userVal) {
       const rawKey = (state.answerKey[q] || "").toString().trim();
       if (!rawKey) return false;
-      const uNorm = normalize(userVal);
-      if (!uNorm) return false;
-      const accepted = rawKey.split("/").map(s => normalize(s));
-      return accepted.includes(uNorm);
+      const userVariants = expandFlexibleTokens(userVal);
+      if (!userVariants.length) return false;
+
+      const keyParts = rawKey.split("/").map(p => p.trim()).filter(Boolean);
+      const keyVariants = new Set();
+      keyParts.forEach(p => expandFlexibleTokens(p).forEach(v => keyVariants.add(v)));
+
+      return userVariants.some(u => keyVariants.has(u));
+    }
+
+    function estimateIeltsBand(score) {
+      const ratio = score / 30;
+      const approx40 = Math.round(ratio * 40);
+      if (approx40 >= 39) return "9.0";
+      if (approx40 >= 37) return "8.5";
+      if (approx40 >= 35) return "8.0";
+      if (approx40 >= 32) return "7.5";
+      if (approx40 >= 30) return "7.0";
+      if (approx40 >= 26) return "6.5";
+      if (approx40 >= 23) return "6.0";
+      if (approx40 >= 18) return "5.5";
+      if (approx40 >= 16) return "5.0";
+      if (approx40 >= 13) return "4.5";
+      return "4.0";
     }
 
     function saveAnswers() {
@@ -544,7 +634,7 @@
         <div class="flex items-center justify-between gap-4 bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm">
           <div class="flex items-center gap-2">
             <span class="q-badge">${item.q}</span>
-            <span class="font-semibold text-slate-800">${item.building}</span>
+            <span class="font-semibold text-slate-800">${item.field}</span>
           </div>
           <select data-q="${item.q}" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-sm font-medium focus:outline-none focus:border-[#1d7fa6]">
             <option value="">Select A–F</option>
@@ -555,24 +645,14 @@
 
       renderMCQ("p3-mcq", PART3_MCQ);
 
-      const inp = (q, ph) => `<input type="text" class="blank-input min-w-[120px]" data-q="${q}" value="${(state.answers[q] || "").replace(/"/g, '&quot;')}" placeholder="${ph}" />`;
-      document.getElementById("p3-table").innerHTML = `
-        <tr>
-          <td class="p-3 font-semibold text-slate-800">Hartley School</td>
-          <td class="p-3"><div class="flex items-center gap-1.5"><span class="q-badge">26</span>${inp(26, "feature")} roof with plants</div></td>
-          <td class="p-3"><div class="flex items-center gap-1.5"><span class="q-badge">27</span>expensive ${inp(27, "problem")}</div></td>
-        </tr>
-        <tr>
-          <td class="p-3 font-semibold text-slate-800">Orion Tower</td>
-          <td class="p-3"><div class="flex items-center gap-1.5"><span class="q-badge">28</span>solar panels on the ${inp(28, "side")} side</div></td>
-          <td class="p-3"><div class="flex items-center gap-1.5"><span class="q-badge">29</span>produces little energy in ${inp(29, "season")}</div></td>
-        </tr>
-        <tr>
-          <td class="p-3 font-semibold text-slate-800">Fenwick Houses</td>
-          <td class="p-3"><div class="flex items-center gap-1.5"><span class="q-badge">30</span>walls made of recycled ${inp(30, "material")}</div></td>
-          <td class="p-3 text-slate-600">cost more than normal housing</td>
-        </tr>
-      `;
+      document.getElementById("p3-sentences").innerHTML = PART3_SENTENCES.map(s => `
+        <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 flex flex-wrap items-center gap-2">
+          <span class="q-badge">${s.q}</span>
+          <span>${s.before}</span>
+          <input type="text" class="blank-input min-w-[130px]" data-q="${s.q}" value="${(state.answers[s.q] || "").replace(/"/g, '&quot;')}" placeholder="One word..." />
+          <span>${s.after}</span>
+        </div>
+      `).join("");
 
       document.querySelectorAll("[data-q]").forEach(el => {
         const evt = el.tagName === "SELECT" || el.type === "radio" ? "change" : "input";
@@ -593,15 +673,15 @@
               <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">3 Parts · 30 Questions</span>
               ${state.submitted ? '<span class="px-2 py-0.5 rounded text-xs font-semibold bg-sky-50 text-[#1d7fa6] border border-sky-200">Submitted</span>' : ''}
             </div>
-            <h2 class="text-lg font-bold text-slate-900">Architecture and Urban Planning</h2>
-            <p class="text-sm text-slate-500">Part 1: Booking form · Part 2: Multiple choice &amp; Building matching · Part 3: Multiple choice &amp; Table completion</p>
+            <h2 class="text-lg font-bold text-slate-900">Food and Agriculture</h2>
+            <p class="text-sm text-slate-500">Part 1: Booking form · Part 2: Multiple choice &amp; Field matching · Part 3: Multiple choice &amp; Sentence completion</p>
           </div>
-          <button id="btn-start-arch" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm whitespace-nowrap">
+          <button id="btn-start-food" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm whitespace-nowrap">
             ${state.submitted ? "View Results" : "Start Test"}
           </button>
         </div>
       `;
-      document.getElementById("btn-start-arch").addEventListener("click", () => {
+      document.getElementById("btn-start-food").addEventListener("click", () => {
         if (state.submitted) {
           renderResults();
           showView("view-results");
@@ -625,7 +705,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Displays only the student's answer and whether it is correct/incorrect (no answer key leaked)
     function renderResults() {
       let score = 0;
       const review = [];
@@ -633,10 +712,12 @@
         const userAns = (state.answers[q] || "").toString().trim();
         const isCorrect = checkAnswer(q, userAns);
         if (isCorrect) score++;
-        review.push({ q, userAns: userAns || "(blank)", isCorrect });
+        review.push({ q, userAns: userAns || "(blank)", expected: getExpectedDisplay(q), isCorrect });
       }
+      const band = estimateIeltsBand(score);
       document.getElementById("score-value").textContent = score;
-      document.getElementById("score-percent").textContent = `${Math.round((score / 30) * 100)}% correct`;
+      document.getElementById("band-value").textContent = band;
+      document.getElementById("score-percent").textContent = `${Math.round((score / 30) * 100)}% correct · Estimated IELTS Band ${band}`;
       document.getElementById("review-list").innerHTML = review.map(r => `
         <div class="rounded-lg p-3 text-sm ${r.isCorrect ? "correct-box" : "wrong-box"}">
           <div class="flex items-center justify-between font-semibold">
@@ -644,6 +725,7 @@
             <span>${r.isCorrect ? "✓ Correct" : "✗ Incorrect"}</span>
           </div>
           <div class="mt-1 text-slate-700">Your answer: <strong>${r.userAns}</strong></div>
+          <div class="text-slate-700">Correct answer: <strong>${r.expected}</strong></div>
         </div>
       `).join("");
     }
@@ -700,7 +782,7 @@
       setTimeout(() => msg.classList.add("hidden"), 2500);
     });
     document.getElementById("btn-reset-keys").addEventListener("click", () => {
-      if (!confirm("Restore the default Architecture answer key?")) return;
+      if (!confirm("Restore the default Food and Agriculture answer key?")) return;
       state.answerKey = { ...DEFAULT_ANSWER_KEY };
       localStorage.setItem(STORAGE_KEYS.ANSWER_KEY, JSON.stringify(state.answerKey));
       renderAdminKeys();
@@ -720,3 +802,9 @@
   </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+print("Saved Food and Agriculture index.html:", len(html_code), "bytes")
