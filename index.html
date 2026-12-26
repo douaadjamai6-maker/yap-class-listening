@@ -92,7 +92,7 @@ html_code = """<!DOCTYPE html>
           </span>
           <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">IELTS Listening Practice Tests</h1>
           <p class="text-slate-600 text-sm sm:text-base">
-            30 questions · 3 parts · Suggested time: 25–30 minutes. Answers are saved automatically while you work and graded with flexible equivalent matching and an estimated IELTS band.
+            30 questions · 3 parts · Suggested time: 25–30 minutes. Answers are saved automatically while you work and graded with flexible equivalent matching, estimated IELTS band, and CEFR level.
           </p>
         </div>
       </div>
@@ -107,7 +107,7 @@ html_code = """<!DOCTYPE html>
           <button id="btn-back-home" class="text-xs font-medium text-slate-500 hover:text-slate-800 mb-1 inline-flex items-center gap-1">
             ← Back to Tests
           </button>
-          <h2 id="active-test-title" class="text-xl font-bold text-slate-900">Food and Agriculture</h2>
+          <h2 id="active-test-title" class="text-xl font-bold text-slate-900">Space and Astronomy</h2>
           <p class="text-xs text-slate-500 mt-0.5">Preview the questions before listening. Each part is read once. Equivalent formats (numbers/words, time formats, plurals) are accepted.</p>
         </div>
         <button id="btn-submit-top" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm transition">
@@ -147,7 +147,7 @@ html_code = """<!DOCTYPE html>
           <p class="text-sm text-slate-600 mt-1">Complete the form below. Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</p>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
-          <h4 class="text-base font-bold text-slate-800 border-b border-slate-200 pb-2">Farm Tour and Cooking Workshop: Booking Form</h4>
+          <h4 class="text-base font-bold text-slate-800 border-b border-slate-200 pb-2">Stargazing Night: Booking Form</h4>
           <div id="p1-form" class="space-y-3 text-sm sm:text-base"></div>
         </div>
       </div>
@@ -162,16 +162,16 @@ html_code = """<!DOCTYPE html>
 
         <div class="border-t border-slate-200 pt-6 space-y-4">
           <div>
-            <h4 class="text-base font-bold text-slate-900">Questions 16–20: Field Matching</h4>
-            <p class="text-sm text-slate-600 mt-1">What is kept or grown in each field? Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 16–20.</p>
+            <h4 class="text-base font-bold text-slate-900">Questions 16–20: Gallery Matching</h4>
+            <p class="text-sm text-slate-600 mt-1">What can visitors do in each gallery? Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 16–20.</p>
           </div>
           <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 grid sm:grid-cols-2 gap-2 text-sm text-slate-800">
-            <div><strong>A</strong> — Wheat</div>
-            <div><strong>B</strong> — Potatoes</div>
-            <div><strong>C</strong> — Cattle</div>
-            <div><strong>D</strong> — Apples</div>
-            <div><strong>E</strong> — Sheep</div>
-            <div><strong>F</strong> — Tomatoes</div>
+            <div><strong>A</strong> — Try on a replica spacesuit</div>
+            <div><strong>B</strong> — Touch a piece of meteorite</div>
+            <div><strong>C</strong> — Watch a film about black holes</div>
+            <div><strong>D</strong> — Build a model rocket</div>
+            <div><strong>E</strong> — Control a virtual rover</div>
+            <div><strong>F</strong> — Look through a telescope</div>
           </div>
           <div id="p2-matching" class="space-y-3"></div>
         </div>
@@ -187,10 +187,13 @@ html_code = """<!DOCTYPE html>
 
         <div class="border-t border-slate-200 pt-6 space-y-4">
           <div>
-            <h4 class="text-base font-bold text-slate-900">Questions 26–30: Sentence Completion</h4>
-            <p class="text-sm text-slate-600 mt-1">Complete the sentences. Write <strong>ONE WORD ONLY</strong> for each answer.</p>
+            <h4 class="text-base font-bold text-slate-900">Questions 26–30: Note Completion</h4>
+            <p class="text-sm text-slate-600 mt-1">Complete the notes. Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</p>
           </div>
-          <div id="p3-sentences" class="space-y-3 text-sm sm:text-base"></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3 text-sm sm:text-base">
+            <h5 class="font-bold text-slate-800 border-b border-slate-200 pb-2">Presentation notes</h5>
+            <div id="p3-notes" class="space-y-3"></div>
+          </div>
         </div>
       </div>
 
@@ -213,8 +216,13 @@ html_code = """<!DOCTYPE html>
         <div class="text-5xl font-extrabold text-[#1d7fa6]">
           <span id="score-value">0</span><span class="text-2xl text-slate-400"> / 30</span>
         </div>
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-sm font-bold text-slate-800">
-          Estimated IELTS Band: <span id="band-value" class="text-[#1d7fa6]">4.0</span>
+        <div class="flex flex-wrap justify-center gap-2">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-sm font-bold text-slate-800">
+            Estimated IELTS Band: <span id="band-value" class="text-[#1d7fa6]">4.0</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sm font-bold text-slate-800">
+            CEFR Level: <span id="level-value" class="text-[#1d7fa6]">B1</span>
+          </div>
         </div>
         <p id="score-percent" class="text-sm font-medium text-slate-600">0% correct · Estimated from a 30-question scale</p>
         <div class="pt-2 flex flex-wrap justify-center gap-3">
@@ -294,122 +302,122 @@ html_code = """<!DOCTYPE html>
 
   <script>
     const KEY_TERMS = [
-      ["harvest", "to gather crops when they are ready · الحصاد"],
-      ["crop", "a plant grown for food · محصول"],
-      ["livestock", "farm animals · الماشية"],
-      ["organic", "grown without artificial chemicals · عضوي"],
-      ["fertiliser", "a substance added to soil to help plants grow · سماد"],
-      ["pesticide", "a chemical that kills insects that harm crops · مبيد حشري"],
-      ["irrigation", "bringing water to crops · الري"],
-      ["soil", "the top layer of earth where plants grow · التربة"],
-      ["yield", "the amount of food a farm produces · الغلة"],
-      ["farmland", "land used for farming · أرض زراعية"],
-      ["greenhouse", "a glass building for growing plants · بيت زجاجي"],
-      ["seed", "the small part of a plant that grows into a new one · بذرة"],
-      ["dairy", "milk and products made from milk · منتجات الألبان"],
-      ["grain", "cereal crops like wheat and rice · الحبوب"],
-      ["ingredient", "one of the foods used to make a dish · مكون"],
-      ["recipe", "instructions for cooking a dish · وصفة"],
-      ["processed food", "food changed or packaged in a factory · طعام مصنع"],
-      ["preservative", "a substance that keeps food fresh for longer · مادة حافظة"],
-      ["food waste", "food that is thrown away · هدر الطعام"],
-      ["supply chain", "the steps that bring a product from farm to shop · سلسلة التوريد"],
-      ["import", "to bring goods in from another country · استيراد"],
-      ["export", "to send goods to another country · تصدير"],
-      ["surplus", "more than is needed · فائض"],
-      ["famine", "a serious lack of food in a region · مجاعة"],
-      ["sustainable farming", "farming that protects the land for the future · زراعة مستدامة"],
-      ["vegetarian", "a person who does not eat meat · نباتي"],
-      ["vegan", "a person who eats no animal products at all · نباتي صرف"],
-      ["local produce", "food grown close to where it is sold · منتجات محلية"],
-      ["menu", "the list of dishes you can order · قائمة الطعام"],
-      ["chef", "a professional cook · طاه"]
+      ["galaxy", "a huge group of stars, gas, and dust · مجرة"],
+      ["planet", "a large round object that goes around a star · كوكب"],
+      ["orbit", "the path of an object around a planet or star · مدار"],
+      ["satellite", "an object that circles a planet · قمر صناعي"],
+      ["telescope", "an instrument for seeing faraway objects · تلسكوب"],
+      ["gravity", "the force that pulls objects towards each other · الجاذبية"],
+      ["atmosphere", "the layer of gases around a planet · الغلاف الجوي"],
+      ["solar system", "the sun and everything that goes around it · المجموعة الشمسية"],
+      ["comet", "an icy object with a bright tail · مذنب"],
+      ["asteroid", "a small rocky object in space · كويكب"],
+      ["meteor", "a streak of light made by a rock burning in the sky · شهاب"],
+      ["eclipse", "when one object hides the light of another in space · كسوف أو خسوف"],
+      ["constellation", "a group of stars that forms a pattern · كوكبة"],
+      ["lunar", "connected with the Moon · قمري"],
+      ["rocket", "a vehicle that travels into space · صاروخ"],
+      ["spacecraft", "a vehicle designed to travel in space · مركبة فضائية"],
+      ["astronaut", "a person trained to travel in space · رائد فضاء"],
+      ["launch", "to send a rocket into the air · إطلاق"],
+      ["mission", "a trip with a special purpose · مهمة"],
+      ["probe", "an unmanned spacecraft that studies space · مسبار"],
+      ["rover", "a vehicle that moves across another planet · مركبة جوالة"],
+      ["crater", "a large round hole in the ground · فوهة"],
+      ["surface", "the outside layer of something · سطح"],
+      ["light year", "the distance light travels in one year · سنة ضوئية"],
+      ["universe", "everything that exists in space · الكون"],
+      ["black hole", "a place in space with gravity so strong that light cannot escape · ثقب أسود"],
+      ["radiation", "dangerous energy that travels through space · إشعاع"],
+      ["habitable", "suitable for people to live in · صالح للسكن"],
+      ["debris", "broken pieces left after something is destroyed · حطام"],
+      ["observatory", "a building with telescopes for studying space · مرصد"]
     ];
 
     const PART1_FIELDS = [
-      { q: 1, label: "Date of visit (April):" },
+      { q: 1, label: "Date of event (May):" },
       { q: 2, label: "Surname:" },
-      { q: 3, label: "Child's age:" },
-      { q: 4, label: "Adult ticket price (pounds):" },
-      { q: 5, label: "Tour starts at:" },
-      { q: 6, label: "Dietary requirement:" },
-      { q: 7, label: "Bring waterproof:" },
-      { q: 8, label: "Lunch uses vegetables from the:" },
-      { q: 9, label: "Car park is behind the:" },
+      { q: 3, label: "Number of tickets:" },
+      { q: 4, label: "Child ticket price (pounds):" },
+      { q: 5, label: "Programme starts at:" },
+      { q: 6, label: "Meeting point: the" },
+      { q: 7, label: "Length of talk (minutes):" },
+      { q: 8, label: "Telescope viewing is in the: ... Dome" },
+      { q: 9, label: "Bring a warm:" },
       { q: 10, label: "Booking reference:" }
     ];
 
     const PART2_MCQ = [
-      { q: 11, prompt: "In which year did the farm receive its organic certification?", opts: [["A", "2005"], ["B", "2010"], ["C", "2015"]] },
-      { q: 12, prompt: "What does the manager say is the farm's biggest challenge?", opts: [["A", "Finding enough workers"], ["B", "The unpredictable weather"], ["C", "Damage from pests"]] },
-      { q: 13, prompt: "What proportion of the farm's produce is sold locally?", opts: [["A", "About 60 percent"], ["B", "About 40 percent"], ["C", "About 80 percent"]] },
-      { q: 14, prompt: "Why does the farm avoid chemical pesticides?", opts: [["A", "They are too expensive"], ["B", "Customers asked for it"], ["C", "They harm helpful insects"]] },
-      { q: 15, prompt: "What can visitors do at the end of the tour?", opts: [["A", "Taste some of the farm's products"], ["B", "Pick their own vegetables"], ["C", "Feed the animals"]] }
+      { q: 11, prompt: "In which year did the museum first open?", opts: [["A", "1998"], ["B", "2004"], ["C", "2011"]] },
+      { q: 12, prompt: "Which exhibit do visitors enjoy most?", opts: [["A", "The Moon rock"], ["B", "The planetarium"], ["C", "The full-size rocket"]] },
+      { q: 13, prompt: "About how many people visit the museum each year?", opts: [["A", "240,000"], ["B", "420,000"], ["C", "150,000"]] },
+      { q: 14, prompt: "Why are visitors asked not to use a flash?", opts: [["A", "It disturbs other visitors"], ["B", "It frightens children"], ["C", "It can damage some materials"]] },
+      { q: 15, prompt: "Where should visitors go for lunch today?", opts: [["A", "The ground-floor cafe"], ["B", "The first-floor cafe"], ["C", "The rooftop cafe"]] }
     ];
 
     const PART2_MATCHING = [
-      { q: 16, field: "North Field" },
-      { q: 17, field: "South Field" },
-      { q: 18, field: "East Field" },
-      { q: 19, field: "West Field" },
-      { q: 20, field: "River Field" }
+      { q: 16, gallery: "Discovery Hall" },
+      { q: 17, gallery: "Launch Zone" },
+      { q: 18, gallery: "Moon Room" },
+      { q: 19, gallery: "Planet Walk" },
+      { q: 20, gallery: "Mission Control" }
     ];
 
     const PART3_MCQ = [
-      { q: 21, prompt: "Why did the students choose the canteen for their project?", opts: [["A", "It was easy to reach"], ["B", "Their tutor chose it for them"], ["C", "The manager wanted advice"]] },
-      { q: 22, prompt: "How long did they collect data for?", opts: [["A", "One week"], ["B", "Two weeks"], ["C", "Three weeks"]] },
-      { q: 23, prompt: "What problem did they have while collecting data?", opts: [["A", "Some students used the wrong bins"], ["B", "The scales were inaccurate"], ["C", "Staff refused to help"]] },
-      { q: 24, prompt: "What does Jess think about charging for extra food?", opts: [["A", "It would be a good idea"], ["B", "It would be unfair to some students"], ["C", "It would be too complicated"]] },
-      { q: 25, prompt: "Which recommendation will they present first?", opts: [["A", "An app for selling leftovers"], ["B", "Posters"], ["C", "Smaller portions"]] }
+      { q: 21, prompt: "Why did Hana choose Mars as the topic?", opts: [["A", "She saw a documentary"], ["B", "Their tutor suggested it"], ["C", "It is the closest planet"]] },
+      { q: 22, prompt: "How much of the history of Mars missions will they cover?", opts: [["A", "All of it"], ["B", "Only the first mission"], ["C", "The last twenty years"]] },
+      { q: 23, prompt: "What was the main task of the Aurora rover?", opts: [["A", "To collect rock samples"], ["B", "To look for life"], ["C", "To test the atmosphere"]] },
+      { q: 24, prompt: "What problem did the rover have?", opts: [["A", "Engine failure"], ["B", "Dust covering its solar panels"], ["C", "Loss of communication"]] },
+      { q: 25, prompt: "What will their conclusion focus on?", opts: [["A", "The cost"], ["B", "Future missions"], ["C", "What was learned"]] }
     ];
 
-    const PART3_SENTENCES = [
-      { q: 26, before: "The canteen throws away about", after: "kilograms of food each day." },
-      { q: 27, before: "The food wasted most is", after: "." },
-      { q: 28, before: "Waste is highest on", after: "." },
-      { q: 29, before: "Their main recommendation is smaller", after: "." },
-      { q: 30, before: "Posters will be put near the", after: "." }
+    const PART3_NOTES = [
+      { q: 26, before: "The Aurora rover landed in 2021 and travelled", after: "kilometres." },
+      { q: 27, before: "Dust storms left the rover without power for almost", after: "weeks." },
+      { q: 28, before: "The mission cost", after: "billion dollars." },
+      { q: 29, before: "They will show one video clip of no more than", after: "seconds." },
+      { q: 30, before: "They will practise together on Thursday", after: "." }
     ];
 
     const DEFAULT_ANSWER_KEY = {
-      1: "8th/8/april 8th/8th april/wednesday 8th",
-      2: "delacroix",
-      3: "9/nine",
-      4: "32/32 pounds/£32",
-      5: "10.30/half past ten/10:30/10 30",
-      6: "vegetarian",
-      7: "boots/waterproof boots",
-      8: "greenhouse/the greenhouse",
-      9: "barn/old barn/the old barn",
-      10: "hf5528/h-f 5528/hf 5528",
-      11: "C",
-      12: "B",
+      1: "17th/17/may 17th/17th may/saturday 17th",
+      2: "haverford",
+      3: "5/five",
+      4: "7/7 pounds/£7",
+      5: "8.45/quarter to nine/8:45/8 45",
+      6: "visitor centre/visitor center/the visitor centre",
+      7: "30/thirty",
+      8: "north/north dome",
+      9: "coat/warm coat",
+      10: "so3371/s-o 3371/so 3371",
+      11: "B",
+      12: "C",
       13: "A",
       14: "C",
-      15: "A",
-      16: "E",
-      17: "B",
+      15: "B",
+      16: "B",
+      17: "D",
       18: "A",
-      19: "D",
+      19: "E",
       20: "C",
-      21: "C",
-      22: "B",
+      21: "A",
+      22: "C",
       23: "A",
       24: "B",
       25: "C",
-      26: "80/eighty",
-      27: "bread",
-      28: "fridays/friday",
-      29: "portions/portion",
-      30: "exit/the exit"
+      26: "11/eleven",
+      27: "3/three",
+      28: "2.4",
+      29: "30/thirty",
+      30: "evening"
     };
 
     const STORAGE_KEYS = {
-      ANSWERS: "yap_ielts_food_answers_v1",
-      ANSWER_KEY: "yap_ielts_food_key_v1",
-      SUBMITTED: "yap_ielts_food_submitted_v1",
+      ANSWERS: "yap_ielts_space_answers_v1",
+      ANSWER_KEY: "yap_ielts_space_key_v1",
+      SUBMITTED: "yap_ielts_space_submitted_v1",
       PASSCODE: "yap_ielts_passcode_v1",
-      TIMER: "yap_ielts_food_timer_v1"
+      TIMER: "yap_ielts_space_timer_v1"
     };
 
     let state = {
@@ -449,7 +457,6 @@ html_code = """<!DOCTYPE html>
 
       add(s);
 
-      // Convert duration/time expressions like "2.5h", "2:30h", "two and a half hours", "two hours and thirty minutes"
       const timeColon = s.match(/\\b(\\d{1,2})[:.](\\d{2})\\b/);
       if (timeColon) {
         const h = parseInt(timeColon[1], 10);
@@ -523,6 +530,15 @@ html_code = """<!DOCTYPE html>
       if (approx40 >= 16) return "5.0";
       if (approx40 >= 13) return "4.5";
       return "4.0";
+    }
+
+    function estimateCefrLevel(bandStr) {
+      const band = parseFloat(bandStr);
+      if (band >= 8.5) return "C2";
+      if (band >= 7.0) return "C1";
+      if (band >= 5.5) return "B2";
+      if (band >= 4.0) return "B1";
+      return "A2";
     }
 
     function saveAnswers() {
@@ -634,7 +650,7 @@ html_code = """<!DOCTYPE html>
         <div class="flex items-center justify-between gap-4 bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm">
           <div class="flex items-center gap-2">
             <span class="q-badge">${item.q}</span>
-            <span class="font-semibold text-slate-800">${item.field}</span>
+            <span class="font-semibold text-slate-800">${item.gallery}</span>
           </div>
           <select data-q="${item.q}" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-sm font-medium focus:outline-none focus:border-[#1d7fa6]">
             <option value="">Select A–F</option>
@@ -645,11 +661,11 @@ html_code = """<!DOCTYPE html>
 
       renderMCQ("p3-mcq", PART3_MCQ);
 
-      document.getElementById("p3-sentences").innerHTML = PART3_SENTENCES.map(s => `
-        <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 flex flex-wrap items-center gap-2">
+      document.getElementById("p3-notes").innerHTML = PART3_NOTES.map(s => `
+        <div class="bg-white border border-slate-200 rounded-lg p-3.5 flex flex-wrap items-center gap-2">
           <span class="q-badge">${s.q}</span>
           <span>${s.before}</span>
-          <input type="text" class="blank-input min-w-[130px]" data-q="${s.q}" value="${(state.answers[s.q] || "").replace(/"/g, '&quot;')}" placeholder="One word..." />
+          <input type="text" class="blank-input min-w-[130px]" data-q="${s.q}" value="${(state.answers[s.q] || "").replace(/"/g, '&quot;')}" placeholder="Type answer..." />
           <span>${s.after}</span>
         </div>
       `).join("");
@@ -673,15 +689,15 @@ html_code = """<!DOCTYPE html>
               <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">3 Parts · 30 Questions</span>
               ${state.submitted ? '<span class="px-2 py-0.5 rounded text-xs font-semibold bg-sky-50 text-[#1d7fa6] border border-sky-200">Submitted</span>' : ''}
             </div>
-            <h2 class="text-lg font-bold text-slate-900">Food and Agriculture</h2>
-            <p class="text-sm text-slate-500">Part 1: Booking form · Part 2: Multiple choice &amp; Field matching · Part 3: Multiple choice &amp; Sentence completion</p>
+            <h2 class="text-lg font-bold text-slate-900">Space and Astronomy</h2>
+            <p class="text-sm text-slate-500">Part 1: Booking form · Part 2: Multiple choice &amp; Gallery matching · Part 3: Multiple choice &amp; Note completion</p>
           </div>
-          <button id="btn-start-food" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm whitespace-nowrap">
+          <button id="btn-start-space" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm whitespace-nowrap">
             ${state.submitted ? "View Results" : "Start Test"}
           </button>
         </div>
       `;
-      document.getElementById("btn-start-food").addEventListener("click", () => {
+      document.getElementById("btn-start-space").addEventListener("click", () => {
         if (state.submitted) {
           renderResults();
           showView("view-results");
@@ -715,9 +731,11 @@ html_code = """<!DOCTYPE html>
         review.push({ q, userAns: userAns || "(blank)", expected: getExpectedDisplay(q), isCorrect });
       }
       const band = estimateIeltsBand(score);
+      const level = estimateCefrLevel(band);
       document.getElementById("score-value").textContent = score;
       document.getElementById("band-value").textContent = band;
-      document.getElementById("score-percent").textContent = `${Math.round((score / 30) * 100)}% correct · Estimated IELTS Band ${band}`;
+      document.getElementById("level-value").textContent = level;
+      document.getElementById("score-percent").textContent = `${Math.round((score / 30) * 100)}% correct · Estimated IELTS Band ${band} (${level})`;
       document.getElementById("review-list").innerHTML = review.map(r => `
         <div class="rounded-lg p-3 text-sm ${r.isCorrect ? "correct-box" : "wrong-box"}">
           <div class="flex items-center justify-between font-semibold">
@@ -782,7 +800,7 @@ html_code = """<!DOCTYPE html>
       setTimeout(() => msg.classList.add("hidden"), 2500);
     });
     document.getElementById("btn-reset-keys").addEventListener("click", () => {
-      if (!confirm("Restore the default Food and Agriculture answer key?")) return;
+      if (!confirm("Restore the default Space and Astronomy answer key?")) return;
       state.answerKey = { ...DEFAULT_ANSWER_KEY };
       localStorage.setItem(STORAGE_KEYS.ANSWER_KEY, JSON.stringify(state.answerKey));
       renderAdminKeys();
@@ -807,4 +825,4 @@ html_code = """<!DOCTYPE html>
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(html_code)
 
-print("Saved Food and Agriculture index.html:", len(html_code), "bytes")
+print("Saved Space and Astronomy index.html:", len(html_code), "bytes")
