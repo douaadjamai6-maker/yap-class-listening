@@ -88,11 +88,11 @@ html_code = """<!DOCTYPE html>
       <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm">
         <div class="max-w-2xl">
           <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-[#1d7fa6] border border-sky-200 mb-3">
-            Computer-Based Practice
+            Academic Full Practice Test
           </span>
           <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">IELTS Listening Practice Tests</h1>
           <p class="text-slate-600 text-sm sm:text-base">
-            30 questions · 3 parts · Suggested time: 25–30 minutes. Answers are saved automatically while you work and graded with flexible equivalent matching, estimated IELTS band, and CEFR level.
+            40 questions · 4 sections · About 30 minutes. Answers are saved automatically while you work and graded with flexible equivalent matching, IELTS Band, and CEFR level.
           </p>
         </div>
       </div>
@@ -107,8 +107,8 @@ html_code = """<!DOCTYPE html>
           <button id="btn-back-home" class="text-xs font-medium text-slate-500 hover:text-slate-800 mb-1 inline-flex items-center gap-1">
             ← Back to Tests
           </button>
-          <h2 id="active-test-title" class="text-xl font-bold text-slate-900">Space and Astronomy</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Preview the questions before listening. Each part is read once. Equivalent formats (numbers/words, time formats, plurals) are accepted.</p>
+          <h2 id="active-test-title" class="text-xl font-bold text-slate-900">Geology and Natural Hazards</h2>
+          <p class="text-xs text-slate-500 mt-0.5">You will hear each section once only. Equivalent formats (numbers/words, time formats, plurals) are accepted.</p>
         </div>
         <button id="btn-submit-top" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm transition">
           Submit Test
@@ -124,11 +124,12 @@ html_code = """<!DOCTYPE html>
         <audio id="test-audio" controls class="w-full"></audio>
       </div>
 
-      <!-- Part Tabs -->
+      <!-- Section Tabs -->
       <div class="flex flex-wrap gap-2">
-        <button class="part-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-part="1">Part 1 (Q1–10)</button>
-        <button class="part-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-part="2">Part 2 (Q11–20)</button>
-        <button class="part-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-part="3">Part 3 (Q21–30)</button>
+        <button class="sec-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-sec="1">Section 1 (Q1–10)</button>
+        <button class="sec-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-sec="2">Section 2 (Q11–20)</button>
+        <button class="sec-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-sec="3">Section 3 (Q21–30)</button>
+        <button class="sec-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-sec="4">Section 4 (Q31–40)</button>
       </div>
 
       <!-- Key Terms Drawer -->
@@ -140,67 +141,139 @@ html_code = """<!DOCTYPE html>
         <div id="glossary-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
       </div>
 
-      <!-- PART 1 -->
-      <div id="part-1-container" class="part-section bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm space-y-5">
+      <!-- SECTION 1 -->
+      <div id="sec-1-container" class="sec-section bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm space-y-5">
         <div class="border-b border-slate-200 pb-3">
-          <h3 class="text-lg font-bold text-slate-900">Part 1: Questions 1–10</h3>
+          <h3 class="text-lg font-bold text-slate-900">Section 1: Questions 1–10</h3>
           <p class="text-sm text-slate-600 mt-1">Complete the form below. Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</p>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
-          <h4 class="text-base font-bold text-slate-800 border-b border-slate-200 pb-2">Stargazing Night: Booking Form</h4>
-          <div id="p1-form" class="space-y-3 text-sm sm:text-base"></div>
+          <h4 class="text-base font-bold text-slate-800 border-b border-slate-200 pb-2">School Visit Booking: Ridgeway Geopark</h4>
+          <div id="s1-form" class="space-y-3 text-sm sm:text-base"></div>
         </div>
       </div>
 
-      <!-- PART 2 -->
-      <div id="part-2-container" class="part-section hidden bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm space-y-6">
+      <!-- SECTION 2 -->
+      <div id="sec-2-container" class="sec-section hidden bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm space-y-6">
         <div class="border-b border-slate-200 pb-3">
-          <h3 class="text-lg font-bold text-slate-900">Part 2: Questions 11–20</h3>
-          <p class="text-sm text-slate-600 mt-1">Questions 11–15: Choose the correct letter, <strong>A, B or C</strong>.</p>
+          <h3 class="text-lg font-bold text-slate-900">Section 2: Questions 11–20</h3>
+          <p class="text-sm text-slate-600 mt-1">Questions 11–14: Choose the correct letter, <strong>A, B or C</strong>.</p>
         </div>
-        <div id="p2-mcq" class="space-y-5"></div>
+        <div id="s2-mcq" class="space-y-5"></div>
 
         <div class="border-t border-slate-200 pt-6 space-y-4">
           <div>
-            <h4 class="text-base font-bold text-slate-900">Questions 16–20: Gallery Matching</h4>
-            <p class="text-sm text-slate-600 mt-1">What can visitors do in each gallery? Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 16–20.</p>
+            <h4 class="text-base font-bold text-slate-900">Questions 15–20: Map Labelling (Ridgeway Geopark)</h4>
+            <p class="text-sm text-slate-600 mt-1">Label the map below. Write the correct letter, <strong>A–H</strong>, next to Questions 15–20.</p>
           </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 grid sm:grid-cols-2 gap-2 text-sm text-slate-800">
-            <div><strong>A</strong> — Try on a replica spacesuit</div>
-            <div><strong>B</strong> — Touch a piece of meteorite</div>
-            <div><strong>C</strong> — Watch a film about black holes</div>
-            <div><strong>D</strong> — Build a model rocket</div>
-            <div><strong>E</strong> — Control a virtual rover</div>
-            <div><strong>F</strong> — Look through a telescope</div>
+
+          <!-- Interactive SVG Map matching the PDF layout -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto">
+            <svg viewBox="0 0 640 430" class="w-full max-w-2xl mx-auto rounded-lg border border-slate-300 bg-[#edf5e8]" role="img" aria-label="Ridgeway Geopark Map">
+              <!-- Crater Lake -->
+              <ellipse cx="340" cy="54" rx="95" ry="34" fill="#a8d5f2" stroke="#5b9bd5" stroke-width="2" />
+              <text x="340" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5e8a">CRATER LAKE</text>
+
+              <!-- Forest -->
+              <rect x="30" y="25" width="175" height="125" fill="#b7dfb0" stroke="#70ad47" stroke-width="1.5" />
+              <text x="117" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#2f6b2f">FOREST</text>
+
+              <!-- Lava Field -->
+              <rect x="395" y="120" width="210" height="82" fill="#63666a" stroke="#47494c" stroke-width="1.5" />
+              <text x="500" y="166" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">LAVA FIELD</text>
+
+              <!-- Car Park -->
+              <rect x="30" y="305" width="160" height="85" fill="#d3d6d9" stroke="#9aa0a6" stroke-width="1.5" />
+              <text x="110" y="352" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">CAR PARK</text>
+
+              <!-- Paths -->
+              <rect x="322" y="88" width="36" height="342" fill="#e6d5b8" stroke="#cbb58e" stroke-width="1" />
+              <rect x="85" y="236" width="505" height="34" fill="#e6d5b8" stroke="#cbb58e" stroke-width="1" />
+
+              <!-- Main Entrance -->
+              <line x1="340" y1="428" x2="340" y2="405" stroke="#0f172a" stroke-width="3" />
+              <polygon points="340,398 334,409 346,409" fill="#0f172a" />
+              <text x="340" y="424" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">MAIN ENTRANCE</text>
+
+              <!-- North Arrow -->
+              <text x="595" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">N</text>
+              <line x1="595" y1="92" x2="595" y2="54" stroke="#0f172a" stroke-width="5" />
+              <polygon points="595,46 586,62 604,62" fill="#0f172a" />
+
+              <!-- Letter Boxes A-H -->
+              <g font-size="16" font-weight="800" fill="#0f172a" text-anchor="middle">
+                <rect x="135" y="176" width="52" height="44" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                <text x="161" y="204">H</text>
+
+                <rect x="135" y="284" width="52" height="44" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                <text x="161" y="312">A</text>
+
+                <rect x="36" y="231" width="50" height="44" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                <text x="61" y="259">D</text>
+
+                <rect x="255" y="346" width="52" height="44" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                <text x="281" y="374">F</text>
+
+                <rect x="374" y="346" width="52" height="44" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                <text x="400" y="374">C</text>
+
+                <rect x="424" y="284" width="52" height="44" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                <text x="450" y="312">B</text>
+
+                <rect x="424" y="176" width="52" height="44" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                <text x="450" y="204">G</text>
+
+                <rect x="572" y="231" width="50" height="44" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+                <text x="597" y="259">E</text>
+              </g>
+            </svg>
           </div>
-          <div id="p2-matching" class="space-y-3"></div>
+
+          <div id="s2-map" class="space-y-3"></div>
         </div>
       </div>
 
-      <!-- PART 3 -->
-      <div id="part-3-container" class="part-section hidden bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm space-y-6">
+      <!-- SECTION 3 -->
+      <div id="sec-3-container" class="sec-section hidden bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm space-y-6">
         <div class="border-b border-slate-200 pb-3">
-          <h3 class="text-lg font-bold text-slate-900">Part 3: Questions 21–30</h3>
+          <h3 class="text-lg font-bold text-slate-900">Section 3: Questions 21–30</h3>
           <p class="text-sm text-slate-600 mt-1">Questions 21–25: Choose the correct letter, <strong>A, B or C</strong>.</p>
         </div>
-        <div id="p3-mcq" class="space-y-5"></div>
+        <div id="s3-mcq" class="space-y-5"></div>
 
         <div class="border-t border-slate-200 pt-6 space-y-4">
           <div>
-            <h4 class="text-base font-bold text-slate-900">Questions 26–30: Note Completion</h4>
-            <p class="text-sm text-slate-600 mt-1">Complete the notes. Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</p>
+            <h4 class="text-base font-bold text-slate-900">Questions 26–30: Source Evaluation Matching</h4>
+            <p class="text-sm text-slate-600 mt-1">What does Dr Reyes say about each source? Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 26–30.</p>
           </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-3 text-sm sm:text-base">
-            <h5 class="font-bold text-slate-800 border-b border-slate-200 pb-2">Presentation notes</h5>
-            <div id="p3-notes" class="space-y-3"></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 grid sm:grid-cols-2 gap-2 text-sm text-slate-800">
+            <div><strong>A</strong> — It is out of date</div>
+            <div><strong>B</strong> — It is too general</div>
+            <div><strong>C</strong> — It is very reliable</div>
+            <div><strong>D</strong> — It has good diagrams</div>
+            <div><strong>E</strong> — It exaggerates the risks</div>
+            <div><strong>F</strong> — It is too technical</div>
           </div>
+          <div id="s3-matching" class="space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- SECTION 4 -->
+      <div id="sec-4-container" class="sec-section hidden bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="border-b border-slate-200 pb-3">
+          <h3 class="text-lg font-bold text-slate-900">Section 4: Questions 31–40</h3>
+          <p class="text-sm text-slate-600 mt-1">Complete the notes below. Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4 text-sm sm:text-base">
+          <h4 class="text-base font-bold text-slate-800 border-b border-slate-200 pb-2">Predicting volcanic eruptions</h4>
+          <div id="s4-notes" class="space-y-3"></div>
         </div>
       </div>
 
       <!-- Bottom Submit Bar -->
       <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
         <div class="text-sm text-slate-600">
-          Answered: <strong id="answered-count" class="text-slate-900">0</strong> / 30
+          Answered: <strong id="answered-count" class="text-slate-900">0</strong> / 40
         </div>
         <button id="btn-submit-bottom" class="px-6 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm transition">
           Submit Test &amp; See Score
@@ -214,17 +287,17 @@ html_code = """<!DOCTYPE html>
         <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-[#1d7fa6] border border-sky-200">Test Complete</span>
         <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Your Score</h2>
         <div class="text-5xl font-extrabold text-[#1d7fa6]">
-          <span id="score-value">0</span><span class="text-2xl text-slate-400"> / 30</span>
+          <span id="score-value">0</span><span class="text-2xl text-slate-400"> / 40</span>
         </div>
         <div class="flex flex-wrap justify-center gap-2">
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-sm font-bold text-slate-800">
-            Estimated IELTS Band: <span id="band-value" class="text-[#1d7fa6]">4.0</span>
+            IELTS Band: <span id="band-value" class="text-[#1d7fa6]">4.0</span>
           </div>
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sm font-bold text-slate-800">
             CEFR Level: <span id="level-value" class="text-[#1d7fa6]">B1</span>
           </div>
         </div>
-        <p id="score-percent" class="text-sm font-medium text-slate-600">0% correct · Estimated from a 30-question scale</p>
+        <p id="score-percent" class="text-sm font-medium text-slate-600">0% correct · Official 40-question IELTS Listening scale</p>
         <div class="pt-2 flex flex-wrap justify-center gap-3">
           <button id="btn-reset-results" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm">
             Reset for Next Student
@@ -236,7 +309,7 @@ html_code = """<!DOCTYPE html>
       </div>
 
       <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-4">
-        <h3 class="text-lg font-bold text-slate-900">Answer Comparison (Questions 1–30)</h3>
+        <h3 class="text-lg font-bold text-slate-900">Answer Comparison (Questions 1–40)</h3>
         <div id="review-list" class="grid sm:grid-cols-2 gap-3"></div>
       </div>
     </section>
@@ -281,7 +354,7 @@ html_code = """<!DOCTYPE html>
       <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h3 class="text-base font-bold text-slate-900">Answer Key (Questions 1–30)</h3>
+            <h3 class="text-base font-bold text-slate-900">Answer Key (Questions 1–40)</h3>
             <p class="text-xs text-slate-500">Separate accepted alternatives with <code>/</code>.</p>
           </div>
           <div class="flex items-center gap-2">
@@ -289,7 +362,7 @@ html_code = """<!DOCTYPE html>
             <button id="btn-save-keys" class="px-4 py-2 rounded-lg bg-brand-blue text-white text-xs font-semibold">Save Answer Key</button>
           </div>
         </div>
-        <div id="admin-key-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm"></div>
+        <div id="admin-key-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm"></div>
         <p id="admin-save-msg" class="hidden text-xs text-emerald-700 font-semibold">Answer key saved!</p>
       </div>
     </section>
@@ -302,122 +375,145 @@ html_code = """<!DOCTYPE html>
 
   <script>
     const KEY_TERMS = [
-      ["galaxy", "a huge group of stars, gas, and dust · مجرة"],
-      ["planet", "a large round object that goes around a star · كوكب"],
-      ["orbit", "the path of an object around a planet or star · مدار"],
-      ["satellite", "an object that circles a planet · قمر صناعي"],
-      ["telescope", "an instrument for seeing faraway objects · تلسكوب"],
-      ["gravity", "the force that pulls objects towards each other · الجاذبية"],
-      ["atmosphere", "the layer of gases around a planet · الغلاف الجوي"],
-      ["solar system", "the sun and everything that goes around it · المجموعة الشمسية"],
-      ["comet", "an icy object with a bright tail · مذنب"],
-      ["asteroid", "a small rocky object in space · كويكب"],
-      ["meteor", "a streak of light made by a rock burning in the sky · شهاب"],
-      ["eclipse", "when one object hides the light of another in space · كسوف أو خسوف"],
-      ["constellation", "a group of stars that forms a pattern · كوكبة"],
-      ["lunar", "connected with the Moon · قمري"],
-      ["rocket", "a vehicle that travels into space · صاروخ"],
-      ["spacecraft", "a vehicle designed to travel in space · مركبة فضائية"],
-      ["astronaut", "a person trained to travel in space · رائد فضاء"],
-      ["launch", "to send a rocket into the air · إطلاق"],
-      ["mission", "a trip with a special purpose · مهمة"],
-      ["probe", "an unmanned spacecraft that studies space · مسبار"],
-      ["rover", "a vehicle that moves across another planet · مركبة جوالة"],
-      ["crater", "a large round hole in the ground · فوهة"],
-      ["surface", "the outside layer of something · سطح"],
-      ["light year", "the distance light travels in one year · سنة ضوئية"],
-      ["universe", "everything that exists in space · الكون"],
-      ["black hole", "a place in space with gravity so strong that light cannot escape · ثقب أسود"],
-      ["radiation", "dangerous energy that travels through space · إشعاع"],
-      ["habitable", "suitable for people to live in · صالح للسكن"],
-      ["debris", "broken pieces left after something is destroyed · حطام"],
-      ["observatory", "a building with telescopes for studying space · مرصد"]
+      ["earthquake", "a sudden shaking of the ground · زلزال"],
+      ["volcano", "a mountain that can throw out hot melted rock · بركان"],
+      ["eruption", "when a volcano suddenly throws out lava, ash and gas · ثوران"],
+      ["lava", "hot melted rock that comes out of a volcano · حمم بركانية"],
+      ["magma", "hot melted rock under the ground · صهارة"],
+      ["crust", "the hard outer layer of the Earth · القشرة الأرضية"],
+      ["tectonic plate", "a huge piece of the Earth's crust that slowly moves · صفيحة تكتونية"],
+      ["fault", "a long crack in the Earth's crust · صدع"],
+      ["tremor", "a small shaking of the ground · هزة أرضية"],
+      ["epicentre", "the point on the surface directly above an earthquake · مركز الزلزال"],
+      ["seismic", "connected with earthquakes · زلزالي"],
+      ["magnitude", "the size or strength of an earthquake · شدة الزلزال"],
+      ["landslide", "a large amount of earth and rock sliding down a slope · انهيار أرضي"],
+      ["avalanche", "a large mass of snow sliding down a mountain · انهيار جليدي"],
+      ["tsunami", "a huge wave caused by an earthquake under the sea · تسونامي"],
+      ["flood", "a large amount of water covering dry land · فيضان"],
+      ["hurricane", "a very strong storm with violent winds · إعصار"],
+      ["erosion", "the slow wearing away of rock or soil by water or wind · التعرية"],
+      ["sediment", "small pieces of rock or sand left by water or wind · رواسب"],
+      ["fossil", "the remains of an ancient plant or animal in rock · أحفورة"],
+      ["mineral", "a natural substance found in rocks, such as salt or gold · معدن"],
+      ["rock formation", "a natural shape or structure made of rock · تكوين صخري"],
+      ["cave", "a large hole in the side of a hill or under the ground · كهف"],
+      ["glacier", "a huge, slow-moving river of ice · نهر جليدي"],
+      ["geyser", "a hot spring that shoots water into the air · ينبوع حار"],
+      ["ash", "the grey powder left after something burns · رماد"],
+      ["evacuation", "moving people away from a dangerous place · إخلاء"],
+      ["early warning", "a signal given before a disaster happens · إنذار مبكر"],
+      ["monitor", "to watch and check something over time · يراقب"],
+      ["geologist", "a scientist who studies rocks and the Earth · عالم جيولوجيا"]
     ];
 
-    const PART1_FIELDS = [
-      { q: 1, label: "Date of event (May):" },
-      { q: 2, label: "Surname:" },
-      { q: 3, label: "Number of tickets:" },
-      { q: 4, label: "Child ticket price (pounds):" },
-      { q: 5, label: "Programme starts at:" },
-      { q: 6, label: "Meeting point: the" },
-      { q: 7, label: "Length of talk (minutes):" },
-      { q: 8, label: "Telescope viewing is in the: ... Dome" },
-      { q: 9, label: "Bring a warm:" },
+    const SEC1_FIELDS = [
+      { q: 1, label: "Teacher's surname:" },
+      { q: 2, label: "School:", after: "High School" },
+      { q: 3, label: "Number of students:" },
+      { q: 4, label: "Date of visit:", after: "June" },
+      { q: 5, label: "Arrival time:" },
+      { q: 6, label: "Cost per student: £" },
+      { q: 7, label: "Workshop topic:" },
+      { q: 8, label: "Free drinks provided:" },
+      { q: 9, label: "Number of adults needed:" },
       { q: 10, label: "Booking reference:" }
     ];
 
-    const PART2_MCQ = [
-      { q: 11, prompt: "In which year did the museum first open?", opts: [["A", "1998"], ["B", "2004"], ["C", "2011"]] },
-      { q: 12, prompt: "Which exhibit do visitors enjoy most?", opts: [["A", "The Moon rock"], ["B", "The planetarium"], ["C", "The full-size rocket"]] },
-      { q: 13, prompt: "About how many people visit the museum each year?", opts: [["A", "240,000"], ["B", "420,000"], ["C", "150,000"]] },
-      { q: 14, prompt: "Why are visitors asked not to use a flash?", opts: [["A", "It disturbs other visitors"], ["B", "It frightens children"], ["C", "It can damage some materials"]] },
-      { q: 15, prompt: "Where should visitors go for lunch today?", opts: [["A", "The ground-floor cafe"], ["B", "The first-floor cafe"], ["C", "The rooftop cafe"]] }
+    const SEC2_MCQ = [
+      { q: 11, prompt: "The geopark officially opened in", opts: [["A", "2008"], ["B", "1998"], ["C", "2018"]] },
+      { q: 12, prompt: "The last eruption of Mount Ardent took place", opts: [["A", "about 100,000 years ago"], ["B", "about 1,000 years ago"], ["C", "about 10,000 years ago"]] },
+      { q: 13, prompt: "The main geyser erupts", opts: [["A", "every 20 minutes"], ["B", "every 40 minutes"], ["C", "every hour"]] },
+      { q: 14, prompt: "On the lava field, visitors must", opts: [["A", "wear a helmet"], ["B", "avoid taking photographs"], ["C", "stay on the marked paths"]] }
     ];
 
-    const PART2_MATCHING = [
-      { q: 16, gallery: "Discovery Hall" },
-      { q: 17, gallery: "Launch Zone" },
-      { q: 18, gallery: "Moon Room" },
-      { q: 19, gallery: "Planet Walk" },
-      { q: 20, gallery: "Mission Control" }
+    const SEC2_MAP = [
+      { q: 15, place: "First aid centre" },
+      { q: 16, place: "Gift shop" },
+      { q: 17, place: "Fossil museum" },
+      { q: 18, place: "Picnic area" },
+      { q: 19, place: "Cafe" },
+      { q: 20, place: "Geyser viewing platform" }
     ];
 
-    const PART3_MCQ = [
-      { q: 21, prompt: "Why did Hana choose Mars as the topic?", opts: [["A", "She saw a documentary"], ["B", "Their tutor suggested it"], ["C", "It is the closest planet"]] },
-      { q: 22, prompt: "How much of the history of Mars missions will they cover?", opts: [["A", "All of it"], ["B", "Only the first mission"], ["C", "The last twenty years"]] },
-      { q: 23, prompt: "What was the main task of the Aurora rover?", opts: [["A", "To collect rock samples"], ["B", "To look for life"], ["C", "To test the atmosphere"]] },
-      { q: 24, prompt: "What problem did the rover have?", opts: [["A", "Engine failure"], ["B", "Dust covering its solar panels"], ["C", "Loss of communication"]] },
-      { q: 25, prompt: "What will their conclusion focus on?", opts: [["A", "The cost"], ["B", "Future missions"], ["C", "What was learned"]] }
+    const SEC3_MCQ = [
+      { q: 21, prompt: "Why did Maya choose earthquakes as her topic?", opts: [["A", "Her family lives in an earthquake region"], ["B", "Dr Reyes suggested it"], ["C", "She saw a film about them"]] },
+      { q: 22, prompt: "What does Tom find most difficult about the topic?", opts: [["A", "finding enough sources"], ["B", "the conflicting theories"], ["C", "understanding the maths"]] },
+      { q: 23, prompt: "Dr Reyes advises them to concentrate on", opts: [["A", "how buildings are designed"], ["B", "the history of major earthquakes"], ["C", "the methods used to predict them"]] },
+      { q: 24, prompt: "What is the word limit for the assignment?", opts: [["A", "2,000 words"], ["B", "2,500 words"], ["C", "3,000 words"]] },
+      { q: 25, prompt: "When is the draft due?", opts: [["A", "12th March"], ["B", "19th March"], ["C", "26th March"]] }
     ];
 
-    const PART3_NOTES = [
-      { q: 26, before: "The Aurora rover landed in 2021 and travelled", after: "kilometres." },
-      { q: 27, before: "Dust storms left the rover without power for almost", after: "weeks." },
-      { q: 28, before: "The mission cost", after: "billion dollars." },
-      { q: 29, before: "They will show one video clip of no more than", after: "seconds." },
-      { q: 30, before: "They will practise together on Thursday", after: "." }
+    const SEC3_MATCHING = [
+      { q: 26, source: "The textbook from 2015" },
+      { q: 27, source: "Dr Alvarez's article" },
+      { q: 28, source: "The government website" },
+      { q: 29, source: "The documentary" },
+      { q: 30, source: "The newspaper report" }
+    ];
+
+    const SEC4_NOTES = [
+      { q: 31, before: "There are about", after: "potentially active volcanoes on land." },
+      { q: 32, before: "Rising magma causes many small", after: "." },
+      { q: 33, before: "The surface of the volcano may", after: "which is measured with tiltmeters." },
+      { q: 34, before: "An increase in", after: "dioxide gas is another warning sign." },
+      { q: 35, before: "", after: "cameras on helicopters or drones show changes in temperature." },
+      { q: 36, before: "Satellites can detect changes in height of a few", after: "." },
+      { q: 37, before: "Monitoring began in", after: "." },
+      { q: 38, before: "The alert level was raised to two, and then within a day to", after: "." },
+      { q: 39, before: "About", after: "people were evacuated." },
+      { q: 40, before: "The eruption happened", after: "days after the first warning." }
     ];
 
     const DEFAULT_ANSWER_KEY = {
-      1: "17th/17/may 17th/17th may/saturday 17th",
-      2: "haverford",
-      3: "5/five",
-      4: "7/7 pounds/£7",
-      5: "8.45/quarter to nine/8:45/8 45",
-      6: "visitor centre/visitor center/the visitor centre",
-      7: "30/thirty",
-      8: "north/north dome",
-      9: "coat/warm coat",
-      10: "so3371/s-o 3371/so 3371",
-      11: "B",
+      1: "brightwell",
+      2: "hartfield",
+      3: "32/thirty-two/thirty two",
+      4: "14/14th/fourteenth",
+      5: "10.15/quarter past ten/10:15",
+      6: "6/six",
+      7: "fossil/fossils",
+      8: "water",
+      9: "4/four",
+      10: "rg2259/r-g 2259/rg 2259",
+      11: "A",
       12: "C",
-      13: "A",
+      13: "B",
       14: "C",
-      15: "B",
-      16: "B",
-      17: "D",
-      18: "A",
-      19: "E",
-      20: "C",
+      15: "F",
+      16: "C",
+      17: "H",
+      18: "D",
+      19: "G",
+      20: "E",
       21: "A",
-      22: "C",
-      23: "A",
-      24: "B",
-      25: "C",
-      26: "11/eleven",
-      27: "3/three",
-      28: "2.4",
-      29: "30/thirty",
-      30: "evening"
+      22: "B",
+      23: "C",
+      24: "C",
+      25: "B",
+      26: "A",
+      27: "C",
+      28: "D",
+      29: "B",
+      30: "E",
+      31: "1,500/1500/fifteen hundred",
+      32: "earthquakes",
+      33: "swell",
+      34: "sulphur/sulfur",
+      35: "thermal",
+      36: "millimetres/millimeters",
+      37: "2005",
+      38: "three/3",
+      39: "12,000/12000",
+      40: "five/5"
     };
 
     const STORAGE_KEYS = {
-      ANSWERS: "yap_ielts_space_answers_v1",
-      ANSWER_KEY: "yap_ielts_space_key_v1",
-      SUBMITTED: "yap_ielts_space_submitted_v1",
+      ANSWERS: "yap_ielts_geology_answers_v1",
+      ANSWER_KEY: "yap_ielts_geology_key_v1",
+      SUBMITTED: "yap_ielts_geology_submitted_v1",
       PASSCODE: "yap_ielts_passcode_v1",
-      TIMER: "yap_ielts_space_timer_v1"
+      TIMER: "yap_ielts_geology_timer_v1"
     };
 
     let state = {
@@ -463,32 +559,16 @@ html_code = """<!DOCTYPE html>
         const m = parseInt(timeColon[2], 10);
         add(`${h}.${m}`);
         add(`${h}:${String(m).padStart(2, "0")}`);
-        if (m === 30) {
-          add(`${h}.5`);
-          add(`half past ${h}`);
-        }
-      }
-
-      const halfPast = s.match(/\\bhalf past (\\w+|\\d{1,2})\\b/);
-      if (halfPast) {
-        const hRaw = WORD_NUMBERS[halfPast[1]] || halfPast[1];
-        add(`${hRaw}.30`);
-        add(`${hRaw}:30`);
-        add(`${hRaw}.5`);
       }
 
       const numWords = s.replace(/\\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\\b/g, m => WORD_NUMBERS[m]);
       add(numWords);
 
-      const halfMatch = numWords.match(/\\b(\\d+)\\s+(?:hours?\\s+)?and\\s+(?:a\\s+half|half|30\\s*minutes?)\\b/);
-      if (halfMatch) {
-        const base = parseInt(halfMatch[1], 10);
-        add(`${base}.5`);
-        add(`${base}.30`);
-        add(`${base}:30`);
-      }
-
       Array.from(variants).forEach(v => {
+        if (v.includes("sulfur")) add(v.replace(/sulfur/g, "sulphur"));
+        if (v.includes("sulphur")) add(v.replace(/sulphur/g, "sulfur"));
+        if (v.endsWith("meters")) add(v.slice(0, -6) + "metres");
+        if (v.endsWith("metres")) add(v.slice(0, -6) + "meters");
         if (v.endsWith("ies") && v.length > 4) add(v.slice(0, -3) + "y");
         else if (v.endsWith("es") && v.length > 4) add(v.slice(0, -2));
         else if (v.endsWith("s") && v.length > 3) add(v.slice(0, -1));
@@ -517,18 +597,16 @@ html_code = """<!DOCTYPE html>
     }
 
     function estimateIeltsBand(score) {
-      const ratio = score / 30;
-      const approx40 = Math.round(ratio * 40);
-      if (approx40 >= 39) return "9.0";
-      if (approx40 >= 37) return "8.5";
-      if (approx40 >= 35) return "8.0";
-      if (approx40 >= 32) return "7.5";
-      if (approx40 >= 30) return "7.0";
-      if (approx40 >= 26) return "6.5";
-      if (approx40 >= 23) return "6.0";
-      if (approx40 >= 18) return "5.5";
-      if (approx40 >= 16) return "5.0";
-      if (approx40 >= 13) return "4.5";
+      if (score >= 39) return "9.0";
+      if (score >= 37) return "8.5";
+      if (score >= 35) return "8.0";
+      if (score >= 32) return "7.5";
+      if (score >= 30) return "7.0";
+      if (score >= 26) return "6.5";
+      if (score >= 23) return "6.0";
+      if (score >= 18) return "5.5";
+      if (score >= 16) return "5.0";
+      if (score >= 13) return "4.5";
       return "4.0";
     }
 
@@ -548,7 +626,7 @@ html_code = """<!DOCTYPE html>
 
     function updateAnsweredCount() {
       let count = 0;
-      for (let q = 1; q <= 30; q++) {
+      for (let q = 1; q <= 40; q++) {
         if ((state.answers[q] || "").toString().trim() !== "") count++;
       }
       document.getElementById("answered-count").textContent = count;
@@ -566,14 +644,14 @@ html_code = """<!DOCTYPE html>
       document.getElementById("btn-reset-header").classList.toggle("hidden", !(inTest || id === "view-results"));
     }
 
-    function switchPart(partNum) {
-      document.querySelectorAll(".part-section").forEach(el => el.classList.add("hidden"));
-      document.getElementById(`part-${partNum}-container`).classList.remove("hidden");
-      document.querySelectorAll(".part-tab").forEach(btn => {
-        const active = Number(btn.dataset.part) === partNum;
+    function switchSection(secNum) {
+      document.querySelectorAll(".sec-section").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`sec-${secNum}-container`).classList.remove("hidden");
+      document.querySelectorAll(".sec-tab").forEach(btn => {
+        const active = Number(btn.dataset.sec) === secNum;
         btn.className = active
-          ? "part-tab px-4 py-2 rounded-lg text-sm font-semibold border border-[#1d7fa6] bg-[#1d7fa6] text-white transition"
-          : "part-tab px-4 py-2 rounded-lg text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition";
+          ? "sec-tab px-4 py-2 rounded-lg text-sm font-semibold border border-[#1d7fa6] bg-[#1d7fa6] text-white transition"
+          : "sec-tab px-4 py-2 rounded-lg text-sm font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition";
       });
     }
 
@@ -607,7 +685,7 @@ html_code = """<!DOCTYPE html>
       localStorage.setItem(STORAGE_KEYS.TIMER, "1800");
       renderTest();
       renderTimer();
-      switchPart(1);
+      switchSection(1);
       showView("view-test");
       startTimer();
     }
@@ -636,21 +714,37 @@ html_code = """<!DOCTYPE html>
         ([t, m]) => `<div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5"><strong class="text-slate-900">${t}:</strong> <span class="text-slate-600">${m}</span></div>`
       ).join("");
 
-      document.getElementById("p1-form").innerHTML = PART1_FIELDS.map(f => `
+      document.getElementById("s1-form").innerHTML = SEC1_FIELDS.map(f => `
         <div class="flex flex-wrap items-center gap-2">
           <span class="q-badge">${f.q}</span>
           <label class="font-medium text-slate-800">${f.label}</label>
           <input type="text" class="blank-input" data-q="${f.q}" value="${(state.answers[f.q] || "").replace(/"/g, '&quot;')}" placeholder="Type answer..." />
+          ${f.after ? `<span class="font-medium text-slate-800">${f.after}</span>` : ""}
         </div>
       `).join("");
 
-      renderMCQ("p2-mcq", PART2_MCQ);
+      renderMCQ("s2-mcq", SEC2_MCQ);
 
-      document.getElementById("p2-matching").innerHTML = PART2_MATCHING.map(item => `
+      document.getElementById("s2-map").innerHTML = SEC2_MAP.map(item => `
         <div class="flex items-center justify-between gap-4 bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm">
           <div class="flex items-center gap-2">
             <span class="q-badge">${item.q}</span>
-            <span class="font-semibold text-slate-800">${item.gallery}</span>
+            <span class="font-semibold text-slate-800">${item.place}</span>
+          </div>
+          <select data-q="${item.q}" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-sm font-medium focus:outline-none focus:border-[#1d7fa6]">
+            <option value="">Select A–H</option>
+            ${["A","B","C","D","E","F","G","H"].map(l => `<option value="${l}" ${state.answers[item.q] === l ? "selected" : ""}>${l}</option>`).join("")}
+          </select>
+        </div>
+      `).join("");
+
+      renderMCQ("s3-mcq", SEC3_MCQ);
+
+      document.getElementById("s3-matching").innerHTML = SEC3_MATCHING.map(item => `
+        <div class="flex items-center justify-between gap-4 bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm">
+          <div class="flex items-center gap-2">
+            <span class="q-badge">${item.q}</span>
+            <span class="font-semibold text-slate-800">${item.source}</span>
           </div>
           <select data-q="${item.q}" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-sm font-medium focus:outline-none focus:border-[#1d7fa6]">
             <option value="">Select A–F</option>
@@ -659,9 +753,7 @@ html_code = """<!DOCTYPE html>
         </div>
       `).join("");
 
-      renderMCQ("p3-mcq", PART3_MCQ);
-
-      document.getElementById("p3-notes").innerHTML = PART3_NOTES.map(s => `
+      document.getElementById("s4-notes").innerHTML = SEC4_NOTES.map(s => `
         <div class="bg-white border border-slate-200 rounded-lg p-3.5 flex flex-wrap items-center gap-2">
           <span class="q-badge">${s.q}</span>
           <span>${s.before}</span>
@@ -686,24 +778,24 @@ html_code = """<!DOCTYPE html>
         <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div class="space-y-1">
             <div class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">3 Parts · 30 Questions</span>
+              <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">4 Sections · 40 Questions</span>
               ${state.submitted ? '<span class="px-2 py-0.5 rounded text-xs font-semibold bg-sky-50 text-[#1d7fa6] border border-sky-200">Submitted</span>' : ''}
             </div>
-            <h2 class="text-lg font-bold text-slate-900">Space and Astronomy</h2>
-            <p class="text-sm text-slate-500">Part 1: Booking form · Part 2: Multiple choice &amp; Gallery matching · Part 3: Multiple choice &amp; Note completion</p>
+            <h2 class="text-lg font-bold text-slate-900">Geology and Natural Hazards</h2>
+            <p class="text-sm text-slate-500">Section 1: Booking form · Section 2: MCQ &amp; Map labelling · Section 3: MCQ &amp; Source matching · Section 4: Note completion</p>
           </div>
-          <button id="btn-start-space" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm whitespace-nowrap">
+          <button id="btn-start-geology" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm whitespace-nowrap">
             ${state.submitted ? "View Results" : "Start Test"}
           </button>
         </div>
       `;
-      document.getElementById("btn-start-space").addEventListener("click", () => {
+      document.getElementById("btn-start-geology").addEventListener("click", () => {
         if (state.submitted) {
           renderResults();
           showView("view-results");
         } else {
           renderTest();
-          switchPart(1);
+          switchSection(1);
           showView("view-test");
           renderTimer();
           startTimer();
@@ -724,7 +816,7 @@ html_code = """<!DOCTYPE html>
     function renderResults() {
       let score = 0;
       const review = [];
-      for (let q = 1; q <= 30; q++) {
+      for (let q = 1; q <= 40; q++) {
         const userAns = (state.answers[q] || "").toString().trim();
         const isCorrect = checkAnswer(q, userAns);
         if (isCorrect) score++;
@@ -735,7 +827,7 @@ html_code = """<!DOCTYPE html>
       document.getElementById("score-value").textContent = score;
       document.getElementById("band-value").textContent = band;
       document.getElementById("level-value").textContent = level;
-      document.getElementById("score-percent").textContent = `${Math.round((score / 30) * 100)}% correct · Estimated IELTS Band ${band} (${level})`;
+      document.getElementById("score-percent").textContent = `${Math.round((score / 40) * 100)}% correct · IELTS Band ${band} (${level})`;
       document.getElementById("review-list").innerHTML = review.map(r => `
         <div class="rounded-lg p-3 text-sm ${r.isCorrect ? "correct-box" : "wrong-box"}">
           <div class="flex items-center justify-between font-semibold">
@@ -749,7 +841,7 @@ html_code = """<!DOCTYPE html>
     }
 
     function renderAdminKeys() {
-      document.getElementById("admin-key-grid").innerHTML = Array.from({ length: 30 }, (_, i) => {
+      document.getElementById("admin-key-grid").innerHTML = Array.from({ length: 40 }, (_, i) => {
         const q = i + 1;
         return `
           <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">
@@ -760,7 +852,7 @@ html_code = """<!DOCTYPE html>
       }).join("");
     }
 
-    document.querySelectorAll(".part-tab").forEach(btn => btn.addEventListener("click", () => switchPart(Number(btn.dataset.part))));
+    document.querySelectorAll(".sec-tab").forEach(btn => btn.addEventListener("click", () => switchSection(Number(btn.dataset.sec))));
     document.getElementById("btn-back-home").addEventListener("click", () => { renderHome(); showView("view-home"); });
     document.getElementById("btn-results-home").addEventListener("click", () => { renderHome(); showView("view-home"); });
     document.getElementById("btn-submit-top").addEventListener("click", submitTest);
@@ -800,7 +892,7 @@ html_code = """<!DOCTYPE html>
       setTimeout(() => msg.classList.add("hidden"), 2500);
     });
     document.getElementById("btn-reset-keys").addEventListener("click", () => {
-      if (!confirm("Restore the default Space and Astronomy answer key?")) return;
+      if (!confirm("Restore the default Geology and Natural Hazards answer key?")) return;
       state.answerKey = { ...DEFAULT_ANSWER_KEY };
       localStorage.setItem(STORAGE_KEYS.ANSWER_KEY, JSON.stringify(state.answerKey));
       renderAdminKeys();
@@ -825,4 +917,4 @@ html_code = """<!DOCTYPE html>
 with open("index.html", "w", encoding="utf-8") as f:
     f.write(html_code)
 
-print("Saved Space and Astronomy index.html:", len(html_code), "bytes")
+print("Saved Geology index.html:", len(html_code), "bytes")
