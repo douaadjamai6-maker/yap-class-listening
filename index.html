@@ -1,15 +1,228 @@
-stroke="#64748b" stroke-width="1.5" />
-              <text x="546" y="370" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">TOILETS</text>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>yap_class — IELTS Listening: Transport and Railways</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif; background: #f8fafc; color: #0f172a; }
+    .bg-brand-blue { background-color: #1d7fa6; }
+    .bg-brand-blue:hover { background-color: #166585; }
+    .blank-input {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.95rem;
+      min-width: 170px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      background: #ffffff;
+    }
+    .blank-input:focus { border-color: #1d7fa6; box-shadow: 0 0 0 3px rgba(29, 127, 166, 0.15); }
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #e0f2fe;
+      color: #0c4a6e;
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+    .correct-box { background: #ecfdf5; border: 1px solid #6ee7b7; }
+    .wrong-box { background: #fef2f2; border: 1px solid #fca5a5; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-[#e8e8e8] rounded-md px-2.5 py-1 flex items-center justify-center">
+          <svg width="76" height="32" viewBox="0 0 220 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="yap_class logo">
+            <text x="8" y="64" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="68" fill="#000000">Y</text>
+            <rect x="66" y="34" width="76" height="34" rx="10" stroke="#1d7fa6" stroke-width="11" fill="none"/>
+            <polygon points="128,64 146,64 146,78" fill="#1d7fa6"/>
+            <text x="150" y="68" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="64" fill="#000000">p</text>
+          </svg>
+        </div>
+        <div class="hidden sm:block">
+          <div class="text-sm font-bold text-slate-900 leading-tight">yap_class</div>
+          <div class="text-xs text-slate-500">IELTS Listening Practice</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="timer-display" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-sm font-mono font-semibold text-slate-800">
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span id="timer-text">30:00</span>
+          <button id="timer-toggle" class="ml-1 text-xs font-sans font-medium text-[#1d7fa6] hover:underline">Pause</button>
+        </div>
+
+        <button id="btn-glossary" class="hidden px-3 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">
+          Key Terms
+        </button>
+
+        <button id="btn-reset-header" class="hidden px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-xs sm:text-sm font-medium text-amber-800 hover:bg-amber-100">
+          Reset for Next Student
+        </button>
+
+        <button id="btn-admin" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">
+          Teacher Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+    <!-- VIEW: HOME -->
+    <section id="view-home" class="space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm">
+        <div class="max-w-2xl">
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-[#1d7fa6] border border-sky-200 mb-3">
+            Academic Full Practice Test
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Transport and Railways</h1>
+          <p class="text-slate-600 text-sm sm:text-base">
+            40 questions · 4 sections · About 30 minutes. Uses smart equivalent &amp; fuzzy matching for fair grading, paired with strict IELTS Academic Band and CEFR scoring.
+          </p>
+        </div>
+      </div>
+
+      <div id="test-list" class="grid gap-4"></div>
+    </section>
+
+    <!-- VIEW: ACTIVE TEST -->
+    <section id="view-test" class="hidden space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <button id="btn-back-home" class="text-xs font-medium text-slate-500 hover:text-slate-800 mb-1 inline-flex items-center gap-1">
+            ← Back to Tests
+          </button>
+          <h2 id="active-test-title" class="text-xl font-bold text-slate-900">Transport and Railways</h2>
+          <p class="text-xs text-slate-500 mt-0.5">You will hear each recording once only. Equivalent formats (numbers/words, spaces, plurals) are accepted.</p>
+        </div>
+        <button id="btn-submit-top" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm transition">
+          Submit Test
+        </button>
+      </div>
+
+      <!-- Optional uploaded audio player -->
+      <div id="audio-container" class="hidden bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Listening Recording</span>
+          <span id="audio-filename" class="text-xs text-slate-400"></span>
+        </div>
+        <audio id="test-audio" controls class="w-full"></audio>
+      </div>
+
+      <!-- Section Tabs -->
+      <div class="flex flex-wrap gap-2">
+        <button class="sec-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-sec="1">Section 1 (Q1–10)</button>
+        <button class="sec-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-sec="2">Section 2 (Q11–20)</button>
+        <button class="sec-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-sec="3">Section 3 (Q21–30)</button>
+        <button class="sec-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-sec="4">Section 4 (Q31–40)</button>
+      </div>
+
+      <!-- Key Terms Drawer -->
+      <div id="glossary-panel" class="hidden bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-slate-900">Key Terms Glossary (30 Terms)</h3>
+          <button id="btn-close-glossary" class="text-xs text-slate-500 hover:text-slate-800">Close ✕</button>
+        </div>
+        <div id="glossary-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
+      </div>
+
+      <!-- SECTION 1 -->
+      <div id="sec-1-container" class="sec-section bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="border-b border-slate-200 pb-3">
+          <h3 class="text-lg font-bold text-slate-900">Section 1: Questions 1–10</h3>
+          <p class="text-sm text-slate-600 mt-1">Complete the form below. Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
+          <h4 class="text-base font-bold text-slate-800 border-b border-slate-200 pb-2">City Bike Hire: Registration Form</h4>
+          <div id="s1-form" class="space-y-3 text-sm sm:text-base"></div>
+        </div>
+      </div>
+
+      <!-- SECTION 2 -->
+      <div id="sec-2-container" class="sec-section hidden bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="border-b border-slate-200 pb-3">
+          <h3 class="text-lg font-bold text-slate-900">Section 2: Questions 11–20</h3>
+          <p class="text-sm text-slate-600 mt-1">Questions 11–14: Choose the correct letter, <strong>A, B or C</strong>.</p>
+        </div>
+        <div id="s2-mcq" class="space-y-5"></div>
+
+        <div class="border-t border-slate-200 pt-6 space-y-4">
+          <div>
+            <h4 class="text-base font-bold text-slate-900">Questions 15–20: Map Labelling (Railway Heritage Museum: ground floor)</h4>
+            <p class="text-sm text-slate-600 mt-1">Label the map below. Write the correct letter, <strong>A–H</strong>, next to Questions 15–20.</p>
+          </div>
+
+          <!-- Interactive SVG Map matching the PDF layout -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto">
+            <svg viewBox="0 0 660 440" class="w-full max-w-2xl mx-auto rounded-lg border border-slate-300 bg-[#f8fafc]" role="img" aria-label="Railway Heritage Museum Map">
+              <!-- Outer border -->
+              <rect x="20" y="16" width="590" height="386" fill="#f3f4f6" stroke="#1e293b" stroke-width="2" />
+
+              <!-- Main Corridor -->
+              <rect x="270" y="16" width="90" height="320" fill="#e6d5b8" />
+
+              <!-- Left rooms: E, H, A, C -->
+              <g font-size="18" font-weight="800" fill="#0f172a" text-anchor="middle">
+                <rect x="55" y="34" width="185" height="62" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                <text x="147" y="71">E</text>
+
+                <rect x="55" y="108" width="185" height="62" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                <text x="147" y="145">H</text>
+
+                <rect x="55" y="182" width="185" height="62" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                <text x="147" y="219">A</text>
+
+                <rect x="55" y="256" width="185" height="62" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                <text x="147" y="293">C</text>
+
+                <!-- Right rooms: D, B, F, G -->
+                <rect x="390" y="34" width="185" height="62" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                <text x="482" y="71">D</text>
+
+                <rect x="390" y="108" width="185" height="62" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                <text x="482" y="145">B</text>
+
+                <rect x="390" y="182" width="185" height="62" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                <text x="482" y="219">F</text>
+
+                <rect x="390" y="256" width="185" height="62" fill="#ffffff" stroke="#334155" stroke-width="2" />
+                <text x="482" y="293">G</text>
+              </g>
+
+              <!-- Bottom: Lift, Entrance Hall, Toilets -->
+              <rect x="30" y="336" width="128" height="58" fill="#d1d5db" stroke="#64748b" stroke-width="1.5" />
+              <text x="94" y="370" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">LIFT</text>
+
+              <rect x="166" y="328" width="298" height="68" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5" />
+              <text x="315" y="368" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">ENTRANCE HALL</text>
+
+              <rect x="472" y="336" width="128" height="58" fill="#d1d5db" stroke="#64748b" stroke-width="1.5" />
+              <text x="536" y="370" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">TOILETS</text>
 
               <!-- Main Entrance -->
-              <line x1="320" y1="418" x2="320" y2="399" stroke="#0f172a" stroke-width="3" />
-              <polygon points="320,393 314,403 326,403" fill="#0f172a" />
-              <text x="320" y="427" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">MAIN ENTRANCE</text>
+              <line x1="315" y1="418" x2="315" y2="399" stroke="#0f172a" stroke-width="3" />
+              <polygon points="315,393 309,403 321,403" fill="#0f172a" />
+              <text x="315" y="431" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">MAIN ENTRANCE</text>
 
               <!-- North Arrow -->
-              <text x="628" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">N</text>
-              <line x1="628" y1="78" x2="628" y2="44" stroke="#0f172a" stroke-width="4" />
-              <polygon points="628,36 621,50 635,50" fill="#0f172a" />
+              <text x="638" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">N</text>
+              <line x1="638" y1="78" x2="638" y2="44" stroke="#0f172a" stroke-width="4" />
+              <polygon points="638,36 631,50 645,50" fill="#0f172a" />
             </svg>
           </div>
 
@@ -356,21 +569,16 @@ stroke="#64748b" stroke-width="1.5" />
       };
 
       add(s);
-
-      // Handle ordinals like "3rd", "1st", "2nd"
       add(s.replace(/\b(\d+)(st|nd|rd|th)\b/g, "$1"));
 
-      // Convert number words to digits
       const numWords = s.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|first|second|third|fourth|fifth)\b/g, m => WORD_NUMBERS[m]);
       add(numWords);
 
-      // Handle compound numbers like "thirty two" -> "32"
       const compoundMatch = numWords.match(/\b(20|30|40|50|60|70|80|90)\s+(\d)\b/);
       if (compoundMatch) {
         add(String(parseInt(compoundMatch[1], 10) + parseInt(compoundMatch[2], 10)));
       }
 
-      // Simple singular/plural handling
       Array.from(variants).forEach(v => {
         if (v.endsWith("s") && v.length > 3 && !/^\d+$/.test(v)) add(v.slice(0, -1));
       });
@@ -394,25 +602,16 @@ stroke="#64748b" stroke-width="1.5" />
       const keyVariants = new Set();
       keyParts.forEach(p => expandFlexibleTokens(p).forEach(v => keyVariants.add(v)));
 
-      // 1. Exact flexible token match
       if (userVariants.some(u => keyVariants.has(u))) return true;
 
-      // 2. Keep MCQ & Map letters (Q11-30) strict
       const isLetterQuestion = q >= 11 && q <= 30;
       if (isLetterQuestion) return false;
 
-      // 3. Fuzzy similarity match for longer text answers (prevents unfair 1-letter typo fails)
       for (const u of userVariants) {
         for (const k of keyVariants) {
-          if (/^\d+$/.test(k) || /^\d+$/.test(u)) continue; // keep pure numbers exact
-          if (k.length >= 6 && u.length >= 5) {
-            const dist = levenshtein(u, k);
-            if (dist <= 1) return true;
-          }
-          if (k.length >= 10 && u.length >= 8) {
-            const dist = levenshtein(u, k);
-            if (dist <= 2) return true;
-          }
+          if (/^\d+$/.test(k) || /^\d+$/.test(u)) continue;
+          if (k.length >= 6 && u.length >= 5 && levenshtein(u, k) <= 1) return true;
+          if (k.length >= 10 && u.length >= 8 && levenshtein(u, k) <= 2) return true;
         }
       }
       return false;
