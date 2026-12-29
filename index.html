@@ -1,245 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>yap_class — IELTS Listening: Marine Science &amp; Ocean Exploration</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif; background: #f8fafc; color: #0f172a; }
-    .bg-brand-blue { background-color: #1d7fa6; }
-    .bg-brand-blue:hover { background-color: #166585; }
-    .blank-input {
-      border: 1.5px solid #cbd5e1;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.95rem;
-      min-width: 170px;
-      outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
-      background: #ffffff;
-    }
-    .blank-input:focus { border-color: #1d7fa6; box-shadow: 0 0 0 3px rgba(29, 127, 166, 0.15); }
-    .q-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 26px;
-      height: 26px;
-      border-radius: 9999px;
-      background: #e0f2fe;
-      color: #0c4a6e;
-      font-weight: 700;
-      font-size: 0.8rem;
-      margin-right: 6px;
-      flex-shrink: 0;
-    }
-    .correct-box { background: #ecfdf5; border: 1px solid #6ee7b7; }
-    .wrong-box { background: #fef2f2; border: 1px solid #fca5a5; }
-  </style>
-</head>
-<body class="min-h-screen flex flex-col">
+stroke="#64748b" stroke-width="1.5" />
+              <text x="546" y="370" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">TOILETS</text>
 
-  <!-- Header -->
-  <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="bg-[#e8e8e8] rounded-md px-2.5 py-1 flex items-center justify-center">
-          <svg width="76" height="32" viewBox="0 0 220 90" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="yap_class logo">
-            <text x="8" y="64" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="68" fill="#000000">Y</text>
-            <rect x="66" y="34" width="76" height="34" rx="10" stroke="#1d7fa6" stroke-width="11" fill="none"/>
-            <polygon points="128,64 146,64 146,78" fill="#1d7fa6"/>
-            <text x="150" y="68" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="64" fill="#000000">p</text>
-          </svg>
-        </div>
-        <div class="hidden sm:block">
-          <div class="text-sm font-bold text-slate-900 leading-tight">yap_class</div>
-          <div class="text-xs text-slate-500">IELTS Listening Practice</div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 sm:gap-3">
-        <div id="timer-display" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-sm font-mono font-semibold text-slate-800">
-          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          <span id="timer-text">30:00</span>
-          <button id="timer-toggle" class="ml-1 text-xs font-sans font-medium text-[#1d7fa6] hover:underline">Pause</button>
-        </div>
-
-        <button id="btn-glossary" class="hidden px-3 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">
-          Key Terms
-        </button>
-
-        <button id="btn-reset-header" class="hidden px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-xs sm:text-sm font-medium text-amber-800 hover:bg-amber-100">
-          Reset for Next Student
-        </button>
-
-        <button id="btn-admin" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50">
-          Teacher Admin
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
-
-    <!-- VIEW: HOME -->
-    <section id="view-home" class="space-y-6">
-      <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 shadow-sm">
-        <div class="max-w-2xl">
-          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-[#1d7fa6] border border-sky-200 mb-3">
-            Academic Full Practice Test
-          </span>
-          <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">Marine Science &amp; Ocean Exploration</h1>
-          <p class="text-slate-600 text-sm sm:text-base">
-            40 questions · 4 sections · About 30 minutes. Graded strictly against official IELTS Academic Listening standards—no inflated bands or CEFR levels.
-          </p>
-        </div>
-      </div>
-
-      <div id="test-list" class="grid gap-4"></div>
-    </section>
-
-    <!-- VIEW: ACTIVE TEST -->
-    <section id="view-test" class="hidden space-y-6">
-      <div class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <button id="btn-back-home" class="text-xs font-medium text-slate-500 hover:text-slate-800 mb-1 inline-flex items-center gap-1">
-            ← Back to Tests
-          </button>
-          <h2 id="active-test-title" class="text-xl font-bold text-slate-900">Marine Science and Ocean Exploration</h2>
-          <p class="text-xs text-slate-500 mt-0.5">You will hear each recording once only. Watch your spelling, plurals, and word limits carefully.</p>
-        </div>
-        <button id="btn-submit-top" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm transition">
-          Submit Test
-        </button>
-      </div>
-
-      <!-- Optional uploaded audio player -->
-      <div id="audio-container" class="hidden bg-white border border-slate-200 rounded-xl p-4 shadow-sm">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold uppercase tracking-wide text-slate-500">Listening Recording</span>
-          <span id="audio-filename" class="text-xs text-slate-400"></span>
-        </div>
-        <audio id="test-audio" controls class="w-full"></audio>
-      </div>
-
-      <!-- Section Tabs -->
-      <div class="flex flex-wrap gap-2">
-        <button class="sec-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-sec="1">Section 1 (Q1–10)</button>
-        <button class="sec-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-sec="2">Section 2 (Q11–20)</button>
-        <button class="sec-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-sec="3">Section 3 (Q21–30)</button>
-        <button class="sec-tab px-4 py-2 rounded-lg text-sm font-semibold border transition" data-sec="4">Section 4 (Q31–40)</button>
-      </div>
-
-      <!-- Key Terms Drawer -->
-      <div id="glossary-panel" class="hidden bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-base font-bold text-slate-900">Key Terms Glossary (30 Terms)</h3>
-          <button id="btn-close-glossary" class="text-xs text-slate-500 hover:text-slate-800">Close ✕</button>
-        </div>
-        <div id="glossary-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs"></div>
-      </div>
-
-      <!-- SECTION 1 -->
-      <div id="sec-1-container" class="sec-section bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm space-y-5">
-        <div class="border-b border-slate-200 pb-3">
-          <h3 class="text-lg font-bold text-slate-900">Section 1: Questions 1–10</h3>
-          <p class="text-sm text-slate-600 mt-1">Complete the form below. Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</p>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4">
-          <h4 class="text-base font-bold text-slate-800 border-b border-slate-200 pb-2">Marine Science Summer Course: Enrolment Form</h4>
-          <div id="s1-form" class="space-y-3 text-sm sm:text-base"></div>
-        </div>
-      </div>
-
-      <!-- SECTION 2 -->
-      <div id="sec-2-container" class="sec-section hidden bg-white border border-slate-200 rounded-xl p-5 sm:p-7 shadow-sm space-y-6">
-        <div class="border-b border-slate-200 pb-3">
-          <h3 class="text-lg font-bold text-slate-900">Section 2: Questions 11–20</h3>
-          <p class="text-sm text-slate-600 mt-1">Questions 11–14: Choose the correct letter, <strong>A, B or C</strong>.</p>
-        </div>
-        <div id="s2-mcq" class="space-y-5"></div>
-
-        <div class="border-t border-slate-200 pt-6 space-y-4">
-          <div>
-            <h4 class="text-base font-bold text-slate-900">Questions 15–20: Map Labelling (Seaview Marine Centre)</h4>
-            <p class="text-sm text-slate-600 mt-1">Label the map below. Write the correct letter, <strong>A–H</strong>, next to Questions 15–20.</p>
-          </div>
-
-          <!-- Interactive SVG Map matching the PDF layout -->
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 overflow-x-auto">
-            <svg viewBox="0 0 680 420" class="w-full max-w-3xl mx-auto rounded-lg border border-slate-300 bg-[#f6f1e4]" role="img" aria-label="Seaview Marine Centre Map">
-              <!-- Sea on the right -->
-              <rect x="570" y="0" width="110" height="420" fill="#cfe6f7" stroke="#9ac4e2" stroke-width="1" />
-              <text x="625" y="340" text-anchor="middle" font-size="14" font-style="italic" font-weight="600" fill="#4b7b9e">SEA</text>
+              <!-- Main Entrance -->
+              <line x1="320" y1="418" x2="320" y2="399" stroke="#0f172a" stroke-width="3" />
+              <polygon points="320,393 314,403 326,403" fill="#0f172a" />
+              <text x="320" y="427" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">MAIN ENTRANCE</text>
 
               <!-- North Arrow -->
-              <text x="625" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">N</text>
-              <line x1="625" y1="84" x2="625" y2="48" stroke="#0f172a" stroke-width="5" />
-              <polygon points="625,38 616,55 634,55" fill="#0f172a" />
-
-              <!-- Car Park -->
-              <rect x="24" y="24" width="128" height="106" fill="#d3d6d9" stroke="#9aa0a6" stroke-width="1.5" />
-              <text x="88" y="82" text-anchor="middle" font-size="13" font-weight="700" fill="#374151">CAR PARK</text>
-
-              <!-- Lagoon -->
-              <ellipse cx="485" cy="70" rx="76" ry="34" fill="#a8d5f2" stroke="#5b9bd5" stroke-width="2" />
-              <text x="485" y="75" text-anchor="middle" font-size="13" font-style="italic" font-weight="700" fill="#2c5e8a">LAGOON</text>
-
-              <!-- Nature Reserve -->
-              <rect x="24" y="294" width="165" height="98" fill="#b7dfb0" stroke="#70ad47" stroke-width="1.5" />
-              <text x="106" y="348" text-anchor="middle" font-size="12" font-weight="700" fill="#2f6b2f">NATURE RESERVE</text>
-
-              <!-- Sand Dunes -->
-              <rect x="424" y="298" width="112" height="94" fill="#ead29f" stroke="#c8a962" stroke-width="1.5" />
-              <text x="480" y="350" text-anchor="middle" font-size="12" font-weight="700" fill="#7c5e1f">SAND DUNES</text>
-
-              <!-- Horizontal Main Path & Pier -->
-              <rect x="0" y="198" width="602" height="22" fill="#e6d5b8" stroke="#cbb58e" stroke-width="1" />
-              <!-- Vertical North Path from crossroads -->
-              <rect x="336" y="74" width="22" height="126" fill="#e6d5b8" stroke="#cbb58e" stroke-width="1" />
-
-              <!-- Main Entrance Label & Arrow -->
-              <text x="40" y="238" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">MAIN</text>
-              <text x="40" y="250" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">ENTRANCE</text>
-              <line x1="2" y1="209" x2="26" y2="209" stroke="#0f172a" stroke-width="2" />
-              <polygon points="31,209 22,204 22,214" fill="#0f172a" />
-
-              <!-- Letter Boxes A-H -->
-              <g font-size="17" font-weight="800" fill="#0f172a" text-anchor="middle">
-                <!-- C (top of north path) -->
-                <rect x="306" y="18" width="84" height="58" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
-                <text x="348" y="53">C</text>
-
-                <!-- H (north path left) -->
-                <rect x="242" y="106" width="80" height="58" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
-                <text x="282" y="141">H</text>
-
-                <!-- G (north path right) -->
-                <rect x="372" y="106" width="80" height="58" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
-                <text x="412" y="141">G</text>
-
-                <!-- E (left of crossroads, north/left of main path) -->
-                <rect x="148" y="136" width="76" height="52" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
-                <text x="186" y="168">E</text>
-
-                <!-- B (left of crossroads, south/right of main path) -->
-                <rect x="148" y="232" width="76" height="52" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
-                <text x="186" y="264">B</text>
-
-                <!-- D (east of crossroads, north/left of main path) -->
-                <rect x="468" y="136" width="76" height="52" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
-                <text x="506" y="168">D</text>
-
-                <!-- F (east of crossroads, south/right of main path) -->
-                <rect x="468" y="232" width="76" height="52" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
-                <text x="506" y="264">F</text>
-
-                <!-- A (end of pier in the sea) -->
-                <rect x="598" y="178" width="66" height="60" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
-                <text x="631" y="214">A</text>
-              </g>
+              <text x="628" y="32" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">N</text>
+              <line x1="628" y1="78" x2="628" y2="44" stroke="#0f172a" stroke-width="4" />
+              <polygon points="628,36 621,50 635,50" fill="#0f172a" />
             </svg>
           </div>
 
@@ -257,13 +27,16 @@
 
         <div class="border-t border-slate-200 pt-6 space-y-4">
           <div>
-            <h4 class="text-base font-bold text-slate-900">Questions 26–30: Task Assignment Matching</h4>
-            <p class="text-sm text-slate-600 mt-1">Who will do each task? Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A, B or C</strong>, next to Questions 26–30. You may use any letter more than once.</p>
+            <h4 class="text-base font-bold text-slate-900">Questions 26–30: Recommended Solutions Matching</h4>
+            <p class="text-sm text-slate-600 mt-1">Which solution do the students recommend for each place? Choose <strong>FIVE</strong> answers from the box and write the correct letter, <strong>A–F</strong>, next to Questions 26–30.</p>
           </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 grid sm:grid-cols-3 gap-2 text-sm text-slate-800">
-            <div><strong>A</strong> — Priya</div>
-            <div><strong>B</strong> — Ben</div>
-            <div><strong>C</strong> — Both students</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 grid sm:grid-cols-2 gap-2 text-sm text-slate-800">
+            <div><strong>A</strong> — bus lanes</div>
+            <div><strong>B</strong> — cycle lanes</div>
+            <div><strong>C</strong> — a congestion charge</div>
+            <div><strong>D</strong> — park-and-ride</div>
+            <div><strong>E</strong> — a tram line</div>
+            <div><strong>F</strong> — free parking</div>
           </div>
           <div id="s3-matching" class="space-y-3"></div>
         </div>
@@ -276,7 +49,7 @@
           <p class="text-sm text-slate-600 mt-1">Complete the notes below. Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</p>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-5 space-y-4 text-sm sm:text-base">
-          <h4 class="text-base font-bold text-slate-800 border-b border-slate-200 pb-2">Exploring the deep sea</h4>
+          <h4 class="text-base font-bold text-slate-800 border-b border-slate-200 pb-2">The history of railways</h4>
           <div id="s4-notes" class="space-y-3"></div>
         </div>
       </div>
@@ -382,150 +155,150 @@
   </main>
 
   <footer class="border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
-    yap_class · IELTS Listening Practice · Marine Science &amp; Ocean Exploration
+    yap_class · IELTS Listening Practice · Transport and Railways
   </footer>
 
   <script>
     const KEY_TERMS = [
-      ["ocean", "the very large area of salt water covering most of the Earth · محيط"],
-      ["current", "a steady movement of water in one direction · تيار"],
-      ["tide", "the regular rising and falling of the sea · مد وجزر"],
-      ["wave", "a line of water that moves across the sea · موجة"],
-      ["coral reef", "a ridge of coral just under the sea, home to many fish · شعاب مرجانية"],
-      ["plankton", "tiny living things that float in the sea · عوالق"],
-      ["seaweed", "a plant that grows in the sea · أعشاب بحرية"],
-      ["shellfish", "a sea animal with a hard shell, such as a crab · محار وقشريات"],
-      ["salinity", "the amount of salt in water · الملوحة"],
-      ["depth", "how deep something is · عمق"],
-      ["seabed", "the ground at the bottom of the sea · قاع البحر"],
-      ["submarine", "a ship that can travel under water · غواصة"],
-      ["sonar", "a system that uses sound to find objects under water · سونار"],
-      ["overfishing", "catching so many fish that numbers fall · الصيد الجائر"],
-      ["marine", "connected with the sea · بحري"],
-      ["coastline", "the edge of the land where it meets the sea · الساحل"],
-      ["shoal", "a large group of fish swimming together · سرب أسماك"],
-      ["octopus", "a soft sea animal with eight arms · أخطبوط"],
-      ["lobster", "a sea animal with a hard shell and two big claws · سرطان البحر"],
-      ["jellyfish", "a soft, clear sea animal that can sting · قنديل البحر"],
-      ["estuary", "the wide part of a river where it meets the sea · مصب النهر"],
-      ["nutrient", "a substance that living things need to grow · مادة مغذية"],
-      ["bleaching", "when coral loses its colour and turns white · ابيضاض المرجان"],
-      ["vessel", "a ship or large boat · سفينة"],
-      ["lagoon", "an area of shallow sea water separated from the open sea · بحيرة ساحلية"],
-      ["diver", "a person who swims deep under water with equipment · غواص"],
-      ["tank", "a large glass container for fish and sea animals · حوض"],
-      ["survey", "a careful study of an area or of people's opinions · مسح أو دراسة"],
-      ["expedition", "an organised journey for exploring or research · رحلة استكشافية"],
-      ["seal", "a sea mammal with a smooth coat that eats fish · فقمة"]
+      ["locomotive", "the engine that pulls a train · قاطرة"],
+      ["steam engine", "an engine powered by steam from boiling water · محرك بخاري"],
+      ["rail", "a metal track that trains run on · سكة حديدية"],
+      ["carriage", "a part of a train where passengers sit · عربة قطار"],
+      ["signal", "a light or sign that tells a driver to stop or go · إشارة"],
+      ["tunnel", "a passage built under the ground or through a hill · نفق"],
+      ["viaduct", "a long bridge that carries a road or railway over a valley · جسر مرتفع"],
+      ["freight", "goods carried by train, ship or lorry · شحن البضائع"],
+      ["commuter", "a person who travels to work every day · مسافر يومي"],
+      ["congestion", "too much traffic on the roads · ازدحام مروري"],
+      ["tram", "an electric vehicle that runs on rails in a city street · ترام"],
+      ["pedestrian", "a person who is walking, not driving · مشاة"],
+      ["cycle lane", "a part of the road only for bicycles · مسار الدراجات"],
+      ["infrastructure", "the basic systems a country needs, such as roads and railways · بنية تحتية"],
+      ["gauge", "the distance between the two rails of a track · عرض السكة"],
+      ["canal", "a man-made waterway for boats · قناة"],
+      ["lock", "a section of a canal where the water level can be changed · هويس"],
+      ["barge", "a long flat boat for carrying goods on a canal · صندل نهري"],
+      ["cargo", "the goods carried by a ship, plane or truck · حمولة"],
+      ["hybrid", "using both petrol and electric power · هجين"],
+      ["fuel", "a substance burned to make power, such as petrol · وقود"],
+      ["brake", "the part of a vehicle that makes it slow down or stop · مكبح"],
+      ["route", "the way you take to get from one place to another · مسار"],
+      ["network", "a system of lines or roads that connect many places · شبكة"],
+      ["subway", "an underground railway in a city · مترو الأنفاق"],
+      ["ferry", "a boat that carries people and vehicles across water · عبارة"],
+      ["motorway", "a wide road for fast traffic over long distances · طريق سريع"],
+      ["junction", "a place where two or more roads meet · تقاطع"],
+      ["roundabout", "a circular junction where traffic goes round in one direction · دوار"],
+      ["engineer", "a person who designs or builds machines, roads or bridges · مهندس"]
     ];
 
     const SEC1_FIELDS = [
       { q: 1, label: "Surname:" },
-      { q: 2, label: "Address: 45", after: "Street" },
-      { q: 3, label: "Phone number:" },
-      { q: 4, label: "Course starts on:", after: "July" },
-      { q: 5, label: "Student's age:" },
-      { q: 6, label: "Main interest:" },
-      { q: 7, label: "Cost of course: £" },
-      { q: 8, label: "Student must bring own:" },
-      { q: 9, label: "Free minibus from:", after: "station" },
-      { q: 10, label: "Booking reference:" }
+      { q: 2, label: "Postcode:" },
+      { q: 3, label: "Type of membership:" },
+      { q: 4, label: "Monthly payment: £" },
+      { q: 5, label: "Start date:", after: "February" },
+      { q: 6, label: "Type of bike:" },
+      { q: 7, label: "Deposit: £" },
+      { q: 8, label: "Helmet size:" },
+      { q: 9, label: "Pick-up point:", after: "Park" },
+      { q: 10, label: "Membership number:" }
     ];
 
     const SEC2_MCQ = [
-      { q: 11, prompt: "The aquarium building was originally", opts: [["A", "a fish market"], ["B", "a lighthouse"], ["C", "a boat factory"]] },
-      { q: 12, prompt: "How many species of fish are in the main aquarium?", opts: [["A", "150"], ["B", "250"], ["C", "350"]] },
-      { q: 13, prompt: "The seals are fed", opts: [["A", "once a day"], ["B", "twice a day"], ["C", "three times a day"]] },
-      { q: 14, prompt: "At the touch pools, visitors must", opts: [["A", "wash their hands before and after"], ["B", "wear gloves"], ["C", "wear an apron"]] }
+      { q: 11, prompt: "The museum opened in", opts: [["A", "1975"], ["B", "1985"], ["C", "1995"]] },
+      { q: 12, prompt: "The oldest locomotive in the museum was built in", opts: [["A", "1830"], ["B", "1840"], ["C", "1850"]] },
+      { q: 13, prompt: "Steam train rides take place", opts: [["A", "on Sundays only"], ["B", "on Saturdays only"], ["C", "every day"]] },
+      { q: 14, prompt: "This month the cinema is showing a film about", opts: [["A", "the building of a tunnel"], ["B", "early trams"], ["C", "the building of a viaduct"]] }
     ];
 
     const SEC2_MAP = [
-      { q: 15, place: "Ticket office" },
-      { q: 16, place: "Aquarium" },
-      { q: 17, place: "Research laboratory" },
-      { q: 18, place: "Lecture theatre" },
-      { q: 19, place: "Cafe" },
-      { q: 20, place: "Boat dock" }
+      { q: 15, place: "Cinema" },
+      { q: 16, place: "Cafe" },
+      { q: 17, place: "Model railway room" },
+      { q: 18, place: "Signal box exhibition" },
+      { q: 19, place: "Workshop" },
+      { q: 20, place: "Gift shop" }
     ];
 
     const SEC3_MCQ = [
-      { q: 21, prompt: "Why did Priya choose coral bleaching as her topic?", opts: [["A", "She visited a reef last summer"], ["B", "Dr Okafor suggested it"], ["C", "There is plenty of data"]] },
-      { q: 22, prompt: "What is Ben most worried about?", opts: [["A", "the deadline"], ["B", "the statistics"], ["C", "the presentation"]] },
-      { q: 23, prompt: "Dr Okafor advises the students to study", opts: [["A", "three reefs in different oceans"], ["B", "all the reefs in the world"], ["C", "one reef"]] },
-      { q: 24, prompt: "How will they collect their data?", opts: [["A", "with a questionnaire"], ["B", "with interviews"], ["C", "with satellite images"]] },
-      { q: 25, prompt: "When will they give their presentation?", opts: [["A", "Tuesday"], ["B", "Wednesday"], ["C", "Thursday"]] }
+      { q: 21, prompt: "Why did Hannah choose traffic congestion?", opts: [["A", "She is tired of her daily commute"], ["B", "Dr Ellis suggested it"], ["C", "She read a news article"]] },
+      { q: 22, prompt: "What is Marcus worried about?", opts: [["A", "the deadline"], ["B", "the cost of the survey"], ["C", "getting traffic figures"]] },
+      { q: 23, prompt: "Which area will the project focus on?", opts: [["A", "the city centre"], ["B", "the ring road"], ["C", "the suburbs"]] },
+      { q: 24, prompt: "How will they collect their data?", opts: [["A", "by counting vehicles at junctions"], ["B", "with an online survey"], ["C", "by interviewing drivers"]] },
+      { q: 25, prompt: "How long will the presentation be?", opts: [["A", "10 minutes"], ["B", "15 minutes"], ["C", "20 minutes"]] }
     ];
 
     const SEC3_MATCHING = [
-      { q: 26, task: "Writing the introduction" },
-      { q: 27, task: "Designing the questionnaire" },
-      { q: 28, task: "Contacting the divers" },
-      { q: 29, task: "Preparing the graphs" },
-      { q: 30, task: "Formatting the final report" }
+      { q: 26, place: "The railway station" },
+      { q: 27, place: "The shopping district" },
+      { q: 28, place: "The university campus" },
+      { q: 29, place: "The hospital" },
+      { q: 30, place: "The ring road" }
     ];
 
     const SEC4_NOTES = [
-      { q: 31, before: "The ocean covers about", after: "% of the Earth's surface." },
-      { q: 32, before: "Only about", after: "% of the seabed has been mapped in detail." },
-      { q: 33, before: "Early sailors measured depth with a rope and a", after: "." },
-      { q: 34, before: "Modern ships use sonar, which sends pulses of", after: "to the seabed." },
-      { q: 35, before: "Remotely operated vehicles are controlled from a", after: "." },
-      { q: 36, before: "At the deepest point, the pressure is over", after: "times higher than at the surface." },
-      { q: 37, before: "The expedition began in", after: "." },
-      { q: 38, before: "The team included", after: "scientists." },
-      { q: 39, before: "They discovered a new type of", after: "living near hot-water vents." },
-      { q: 40, before: "The data will be published online in", after: "." }
+      { q: 31, before: "The first public steam railway opened in", after: "." },
+      { q: 32, before: "Early locomotives reached about", after: "kilometres per hour." },
+      { q: 33, before: "At first, rails were made of", after: "and later of iron." },
+      { q: 34, before: "The standard gauge is", after: "millimetres." },
+      { q: 35, before: "Railways led to the introduction of", after: "time across the country." },
+      { q: 36, before: "Freight transport by railway grew faster than transport by", after: "." },
+      { q: 37, before: "Construction took", after: "years." },
+      { q: 38, before: "About", after: "million bricks were used." },
+      { q: 39, before: "The highest arch is", after: "metres tall." },
+      { q: 40, before: "Today it is used as a", after: "for walkers and cyclists." }
     ];
 
     const DEFAULT_ANSWER_KEY = {
-      1: "okonkwo",
-      2: "pemberton",
-      3: "07845220193",
-      4: "13/13th/thirteenth",
-      5: "14/fourteen",
-      6: "coral reef/coral reefs",
-      7: "240/two hundred and forty",
-      8: "wetsuit",
-      9: "marlow",
-      10: "ms4417",
-      11: "A",
-      12: "B",
-      13: "C",
-      14: "A",
-      15: "B",
-      16: "E",
-      17: "G",
-      18: "C",
-      19: "F",
-      20: "A",
+      1: "nakamura",
+      2: "bs114rt/bs11 4rt",
+      3: "annual/annual membership",
+      4: "18/eighteen",
+      5: "3/3rd/third",
+      6: "electric/electric bike",
+      7: "50/fifty",
+      8: "medium/m",
+      9: "greenfield/greenfield park",
+      10: "bh6022/bh 6022",
+      11: "B",
+      12: "C",
+      13: "A",
+      14: "C",
+      15: "C",
+      16: "G",
+      17: "F",
+      18: "H",
+      19: "E",
+      20: "D",
       21: "A",
-      22: "B",
-      23: "C",
-      24: "A",
+      22: "C",
+      23: "A",
+      24: "B",
       25: "C",
-      26: "A",
+      26: "D",
       27: "C",
       28: "B",
       29: "A",
-      30: "B",
-      31: "71/seventy-one/seventy one",
-      32: "25/twenty-five/twenty five",
-      33: "weight",
-      34: "sound",
-      35: "ship",
-      36: "1,000/1000/one thousand/thousand",
-      37: "march",
-      38: "14/fourteen",
-      39: "shrimp",
-      40: "2028"
+      30: "E",
+      31: "1825",
+      32: "20/twenty",
+      33: "wood/wooden",
+      34: "1,435/1435/one thousand four hundred and thirty-five",
+      35: "standard",
+      36: "canal/canals",
+      37: "3/three",
+      38: "11/eleven",
+      39: "32/thirty-two/thirty two",
+      40: "path/pathway"
     };
 
     const STORAGE_KEYS = {
-      ANSWERS: "yap_ielts_marine_answers_v1",
-      ANSWER_KEY: "yap_ielts_marine_key_v1",
-      SUBMITTED: "yap_ielts_marine_submitted_v1",
+      ANSWERS: "yap_ielts_transport_answers_v1",
+      ANSWER_KEY: "yap_ielts_transport_key_v1",
+      SUBMITTED: "yap_ielts_transport_submitted_v1",
       PASSCODE: "yap_ielts_passcode_v1",
-      TIMER: "yap_ielts_marine_timer_v1"
+      TIMER: "yap_ielts_transport_timer_v1"
     };
 
     let state = {
@@ -544,8 +317,25 @@
       eleven: "11", twelve: "12", thirteen: "13", fourteen: "14", fifteen: "15",
       sixteen: "16", seventeen: "17", eighteen: "18", nineteen: "19", twenty: "20",
       thirty: "30", forty: "40", fifty: "50", sixty: "60", seventy: "70",
-      eighty: "80", ninety: "90"
+      eighty: "80", ninety: "90", first: "1", second: "2", third: "3",
+      fourth: "4", fifth: "5"
     };
+
+    function levenshtein(a, b) {
+      const m = a.length, n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
 
     function expandFlexibleTokens(raw) {
       let s = (raw || "").toString().toLowerCase().trim();
@@ -554,23 +344,33 @@
 
       const add = (val) => {
         const cleaned = val
-          .replace(/\b(pounds|pound|pence|p|percent|per cent)\b/g, " ")
-          .replace(/[£$€%,]/g, " ")
+          .replace(/\b(pounds|pound|pence|p|percent|per cent|km\/h|km|metres|meters|years|million|mm)\b/g, " ")
+          .replace(/[£$€%,\-]/g, " ")
           .replace(/\b(the|a|an)\b/g, " ")
           .replace(/[^a-z0-9]+/g, " ")
           .replace(/\s+/g, " ")
           .trim();
         if (cleaned) variants.add(cleaned);
-        // Also add compact version without spaces for phone numbers & booking refs
         const compact = cleaned.replace(/\s+/g, "");
         if (compact) variants.add(compact);
       };
 
       add(s);
 
-      const numWords = s.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b/g, m => WORD_NUMBERS[m]);
+      // Handle ordinals like "3rd", "1st", "2nd"
+      add(s.replace(/\b(\d+)(st|nd|rd|th)\b/g, "$1"));
+
+      // Convert number words to digits
+      const numWords = s.replace(/\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|first|second|third|fourth|fifth)\b/g, m => WORD_NUMBERS[m]);
       add(numWords);
 
+      // Handle compound numbers like "thirty two" -> "32"
+      const compoundMatch = numWords.match(/\b(20|30|40|50|60|70|80|90)\s+(\d)\b/);
+      if (compoundMatch) {
+        add(String(parseInt(compoundMatch[1], 10) + parseInt(compoundMatch[2], 10)));
+      }
+
+      // Simple singular/plural handling
       Array.from(variants).forEach(v => {
         if (v.endsWith("s") && v.length > 3 && !/^\d+$/.test(v)) add(v.slice(0, -1));
       });
@@ -594,10 +394,30 @@
       const keyVariants = new Set();
       keyParts.forEach(p => expandFlexibleTokens(p).forEach(v => keyVariants.add(v)));
 
-      return userVariants.some(u => keyVariants.has(u));
+      // 1. Exact flexible token match
+      if (userVariants.some(u => keyVariants.has(u))) return true;
+
+      // 2. Keep MCQ & Map letters (Q11-30) strict
+      const isLetterQuestion = q >= 11 && q <= 30;
+      if (isLetterQuestion) return false;
+
+      // 3. Fuzzy similarity match for longer text answers (prevents unfair 1-letter typo fails)
+      for (const u of userVariants) {
+        for (const k of keyVariants) {
+          if (/^\d+$/.test(k) || /^\d+$/.test(u)) continue; // keep pure numbers exact
+          if (k.length >= 6 && u.length >= 5) {
+            const dist = levenshtein(u, k);
+            if (dist <= 1) return true;
+          }
+          if (k.length >= 10 && u.length >= 8) {
+            const dist = levenshtein(u, k);
+            if (dist <= 2) return true;
+          }
+        }
+      }
+      return false;
     }
 
-    // Strict, realistic IELTS Academic Listening Band & CEFR mapping (no inflation)
     function evaluateStrictResult(score) {
       if (score >= 39) return { band: "9.0", level: "C2 (Proficient)", msg: "Exceptional accuracy. Near-perfect comprehension and execution across all four sections." };
       if (score >= 37) return { band: "8.5", level: "C2 (Proficient)", msg: "Very strong result. Minor slips only; ready for high-stakes academic listening." };
@@ -739,11 +559,11 @@
         <div class="flex items-center justify-between gap-4 bg-slate-50 border border-slate-200 rounded-lg px-4 py-2.5 text-sm">
           <div class="flex items-center gap-2">
             <span class="q-badge">${item.q}</span>
-            <span class="font-semibold text-slate-800">${item.task}</span>
+            <span class="font-semibold text-slate-800">${item.place}</span>
           </div>
           <select data-q="${item.q}" class="border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-sm font-medium focus:outline-none focus:border-[#1d7fa6]">
-            <option value="">Select A–C</option>
-            ${["A","B","C"].map(l => `<option value="${l}" ${state.answers[item.q] === l ? "selected" : ""}>${l}</option>`).join("")}
+            <option value="">Select A–F</option>
+            ${["A","B","C","D","E","F"].map(l => `<option value="${l}" ${state.answers[item.q] === l ? "selected" : ""}>${l}</option>`).join("")}
           </select>
         </div>
       `).join("");
@@ -776,15 +596,15 @@
               <span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">4 Sections · 40 Questions</span>
               ${state.submitted ? '<span class="px-2 py-0.5 rounded text-xs font-semibold bg-sky-50 text-[#1d7fa6] border border-sky-200">Submitted</span>' : ''}
             </div>
-            <h2 class="text-lg font-bold text-slate-900">Marine Science and Ocean Exploration</h2>
-            <p class="text-sm text-slate-500">Section 1: Enrolment form · Section 2: MCQ &amp; Map labelling · Section 3: MCQ &amp; Task matching · Section 4: Note completion</p>
+            <h2 class="text-lg font-bold text-slate-900">Transport and Railways</h2>
+            <p class="text-sm text-slate-500">Section 1: Bike hire form · Section 2: MCQ &amp; Museum map · Section 3: MCQ &amp; Solutions matching · Section 4: Note completion</p>
           </div>
-          <button id="btn-start-marine" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm whitespace-nowrap">
+          <button id="btn-start-transport" class="px-5 py-2.5 rounded-lg bg-brand-blue text-white text-sm font-semibold shadow-sm whitespace-nowrap">
             ${state.submitted ? "View Results" : "Start Test"}
           </button>
         </div>
       `;
-      document.getElementById("btn-start-marine").addEventListener("click", () => {
+      document.getElementById("btn-start-transport").addEventListener("click", () => {
         if (state.submitted) {
           renderResults();
           showView("view-results");
@@ -887,7 +707,7 @@
       setTimeout(() => msg.classList.add("hidden"), 2500);
     });
     document.getElementById("btn-reset-keys").addEventListener("click", () => {
-      if (!confirm("Restore the default Marine Science answer key?")) return;
+      if (!confirm("Restore the default Transport and Railways answer key?")) return;
       state.answerKey = { ...DEFAULT_ANSWER_KEY };
       localStorage.setItem(STORAGE_KEYS.ANSWER_KEY, JSON.stringify(state.answerKey));
       renderAdminKeys();
